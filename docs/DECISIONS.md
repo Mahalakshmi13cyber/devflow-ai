@@ -65,3 +65,8 @@ This file records key product and technical decisions made across sessions so ev
 - **Date:** 2026-12-12
 - **Decision:** Use only the guide's phase numbers across docs, badges, and commits: `0 skeleton`, `1 data`, `2 layout`, `3 login`, `4 dashboard`, `5 repositories`, `6 analyzer`, `7 security`, `8 assistant`, `9 documentation`, `10 devops`, `11 settings`, `12 testing`, `13 deployment`. Never create a phase tag or commit label until that phase's work is complete.
 - **Reason:** Keeps `APP_ROUTES`, `HANDOFF.md`, `BUILD_LOG.md`, and git history consistent across sessions.
+
+## 13. Phase 3 simulated authentication and session persistence
+- **Date:** 2026-12-12
+- **Decision:** Implemented `AuthContext` storing only `{ name, email, initials, demoSession: true, authMethod }` under `devflow:v1:auth_session` (in `localStorage` when Remember me is checked, otherwise `sessionStorage`), never persisting passwords or tokens. `ProtectedRoute` preserves `location` in `state.from` and `Login`/`Signup` redirect authenticated users to `targetPath` (`location.state?.from || '/'`).
+- **Reason:** Prevents credential storage in browser storage, supports both persistent and tab-only demo sessions, and ensures authenticated redirects return users to their intended page without racing with `<Navigate to="/" />`.

@@ -12,6 +12,7 @@ import {
   Settings,
   Sparkles,
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useAsync } from '../../hooks/useAsync';
 import { useDismissible } from '../../hooks/useDismissible';
@@ -48,6 +49,7 @@ export default function Navbar({
 }) {
   const location = useLocation();
   const navigate = useNavigate();
+  const { logout } = useAuth();
   const { showToast } = useToast();
 
   const pageTitle = resolvePageTitle(location.pathname);
@@ -131,6 +133,7 @@ export default function Navbar({
 
   function handleSignOut() {
     setProfileOpen(false);
+    logout();
     showToast({ title: 'Signed out (demo session)', variant: 'info' });
     navigate('/login');
   }

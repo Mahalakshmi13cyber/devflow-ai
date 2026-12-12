@@ -4,40 +4,40 @@
 2026-12-12 — Antigravity (Gemini 4 Hydrogen)
 
 ## Current phase and step
-Phase 2 complete (application shell, common UI components, `NotFound`). Ready for Phase 3 (Authentication — simulated Login & Signup) after user approval.
+Phase 3 (`3 login`) complete (simulated authentication, `AuthContext`, `Login`, `Signup`, `ProtectedRoute`, shell user display). Ready for Phase 4 (`4 dashboard`) after user approval.
 
 ## Done and verified
-- Phase 0 & Phase 1: Project skeleton, `mockData.js` (12 repos, 38 issues, score 87, 5 alerts), `storage.js` (`devflow:v1:`), `src/services/`, `useAsync.js`, and `PlaceholderPage` navigation/phase-badge fix (`Phase 3`–`Phase 11`).
-- Phase 2:
-  - `src/hooks/useDismissible.js` & `src/context/ToastContext.jsx`.
-  - Common UI (`src/components/common/`): `Button`, `Card`, `Modal`, `SearchBar`, `StatusBadge`, `StatCard`, `Toast`, `Skeleton` (`SkeletonCard`, `SkeletonList`), `EmptyState`, `GitHubIcon`, and `index.js`.
-  - Shell (`src/components/layout/`): `Sidebar` (8 routes, active/hover states, persisted collapse via `devflow:v1:sidebar_collapsed`, mobile drawer, bottom user profile), `Navbar` (breadcrumb/title, global search across pages + repos, notifications dropdown with mark-as-read, Help modal, profile dropdown), `DashboardLayout` (`<Outlet />` + `<Toast />`), and `index.js`.
-  - `src/pages/NotFound.jsx` and updated `src/App.jsx` / `src/main.jsx` / `src/pages/PlaceholderPage.jsx` (`/login` and `/signup` outside shell; `*` → `NotFound`).
-- Recorded canonical phase numbering (`0 skeleton`–`13 deployment`) and phase-tag rule in `AGENTS.md` and `docs/DECISIONS.md` (Decision 12).
-  - Verified `npm test` (`7` files, `25/25` tests passing with zero `act(...)` warnings) and `npm run build` (`1.72s`).
+- Phase 0 (`0 skeleton`), Phase 1 (`1 data`), Phase 2 (`2 layout`), and canonical phase numbering (`Decision 12`).
+- Phase 3 (`3 login`):
+  - `src/context/AuthContext.jsx`: `login`, `signup`, `loginWithGitHub`, `logout`; persists only `{ name, email, initials, demoSession: true, authMethod }` under `devflow:v1:auth_session` (`localStorage` when Remember me is checked, otherwise `sessionStorage`; passwords never stored).
+  - `src/components/auth/AuthSplitLayout.jsx`: split-screen layout with `Demo mode` badge and palette-token CSS/SVG abstract developer visual.
+  - `src/pages/Login.jsx` & `src/pages/Signup.jsx`: inline validation, loading state, Forgot Password `<Modal>`, `Continue with GitHub (Demo)`, links between `/login` & `/signup`, redirect of already-authenticated users to `/`, and return to `location.state?.from` after login.
+  - `src/components/layout/ProtectedRoute.jsx`, `DashboardLayout.jsx`, `Navbar.jsx`, `App.jsx`, `main.jsx`: protected shell routes redirect to `/login`; `Sidebar` and `Navbar` show the logged-in user's name and email; `Sign out` logs out to `/login`.
+  - Verified `npm test` (`8` files, `30/30` tests passing) and `npm run build` (`1.86s`).
 
 ## In progress (half-done)
 - Design intake (`step-0c`): 9 Stitch `.html` exports are in `design/` (0 `.png` screenshots yet); `design/README.md` still lists them as `missing`.
 
 ## Next exact step
-Confirm Phase 3 (Authentication — `AuthContext`, `AuthSplitLayout`, `Login`, `Signup`, `ProtectedRoute`) plan with the user (noting `design/login.png` and `design/signup.png` are missing while `design/login_signup.html` is present) and build on go-ahead.
+Confirm Phase 4 (`4 dashboard`) plan with the user (`Dashboard.jsx`, `QualityChart.jsx`, `IssueChart.jsx` — note `design/dashboard.png` is missing while `design/dashboard.html` is present) and build on go-ahead.
 
 ## How to run and test
-- `npm test` — run Vitest test suite (`7` test files, `25` tests passing as of 2026-12-12)
+- `npm test` — run Vitest test suite (`8` test files, `30` tests passing as of 2026-12-12)
 - `npm run build` — verify production Vite build into `dist/`
 - `npm run dev` — start local dev server
 
 ## Known errors and what was tried
-- Inside the terminal sandbox, `vitest run` prints an `EPERM: open C:\Users\DELL\package.json` / `MISSING DEPENDENCY Cannot find dependency 'jsdom'` notice during an internal parent-directory probe because `C:\Users\DELL\` is outside the workspace sandbox; Vitest immediately resolves workspace `node_modules/jsdom` and runs all `jsdom` tests cleanly (`25/25` passed, exit code `0`).
+- Inside the terminal sandbox, `vitest run` prints an `EPERM: open C:\Users\DELL\package.json` / `MISSING DEPENDENCY Cannot find dependency 'jsdom'` notice during an internal parent-directory probe because `C:\Users\DELL\` is outside the workspace sandbox; Vitest immediately resolves workspace `node_modules/jsdom` and runs all `jsdom` tests cleanly (`30/30` passed, exit code `0`).
+- Inside the terminal sandbox, `git commit` hits `Permission denied` creating `.git/index.lock` on Windows; committing outside sandbox succeeds cleanly.
 
 ## Files touched this session
-- `src/hooks/useDismissible.js` (created)
-- `src/context/ToastContext.jsx` (created)
-- `src/components/common/{Button,Card,EmptyState,GitHubIcon,Modal,SearchBar,Skeleton,StatCard,StatusBadge,Toast,index}.js(x)` & `common.test.jsx` (created)
-- `src/components/layout/{Sidebar,Navbar,DashboardLayout,index}.js(x)` & `layout.test.jsx` (created)
-- `src/pages/NotFound.jsx` (created)
-- `src/pages/PlaceholderPage.jsx`, `src/App.jsx`, `src/App.test.jsx`, `src/main.jsx` (updated)
+- `src/context/AuthContext.jsx` (created)
+- `src/components/auth/AuthSplitLayout.jsx` (created)
+- `src/pages/Login.jsx`, `src/pages/Signup.jsx`, `src/pages/auth.test.jsx` (created)
+- `src/components/layout/ProtectedRoute.jsx` (created)
+- `src/components/layout/DashboardLayout.jsx`, `Navbar.jsx`, `index.js`, `layout.test.jsx` (updated)
+- `src/App.jsx`, `src/App.test.jsx`, `src/main.jsx` (updated)
 - `docs/DECISIONS.md`, `docs/BUILD_LOG.md`, `HANDOFF.md` (updated)
 
 ## Open questions for the human
-- Confirm whether to proceed directly with Phase 3 (using `design/login_signup.html` without `.png` screenshots) or adjust the Phase 3 plan first.
+- Ready to build Phase 4 (`4 dashboard`) using `design/dashboard.html` (without `dashboard.png`)?

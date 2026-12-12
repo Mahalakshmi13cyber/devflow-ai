@@ -1,7 +1,9 @@
 import { Route, Routes } from 'react-router-dom';
-import { DashboardLayout } from './components/layout';
+import { DashboardLayout, ProtectedRoute } from './components/layout';
+import Login from './pages/Login';
 import NotFound from './pages/NotFound';
 import PlaceholderPage from './pages/PlaceholderPage';
+import Signup from './pages/Signup';
 
 export const AUTH_ROUTES = [
   {
@@ -79,44 +81,32 @@ export const SHELL_ROUTES = [
 export const APP_ROUTES = [...AUTH_ROUTES, ...SHELL_ROUTES];
 
 /**
- * Root router: auth routes stay outside DashboardLayout; workspace routes render inside Outlet.
+ * Root router: auth routes stay outside DashboardLayout; workspace routes require demo auth.
  */
 export default function App() {
   return (
     <Routes>
-      {AUTH_ROUTES.map((route) => (
-        <Route
-          key={route.path}
-          path={route.path}
-          element={
-            <PlaceholderPage
-              key={route.path}
-              title={route.title}
-              description={route.description}
-              phase={route.phase}
-              routes={APP_ROUTES}
-              outsideShell
-            />
-          }
-        />
-      ))}
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
 
-      <Route element={<DashboardLayout />}>
-        {SHELL_ROUTES.map((route) => (
-          <Route
-            key={route.path}
-            path={route.path}
-            element={
-              <PlaceholderPage
-                key={route.path}
-                title={route.title}
-                description={route.description}
-                phase={route.phase}
-                routes={APP_ROUTES}
-              />
-            }
-          />
-        ))}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<DashboardLayout />}>
+          {SHELL_ROUTES.map((route) => (
+            <Route
+              key={route.path}
+              path={route.path}
+              element={
+                <PlaceholderPage
+                  key={route.path}
+                  title={route.title}
+                  description={route.description}
+                  phase={route.phase}
+                  routes={APP_ROUTES}
+                />
+              }
+            />
+          ))}
+        </Route>
       </Route>
 
       <Route path="*" element={<NotFound />} />

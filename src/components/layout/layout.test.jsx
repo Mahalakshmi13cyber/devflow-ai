@@ -2,38 +2,52 @@ import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { AuthProvider } from '../../context/AuthContext';
 import { ToastProvider } from '../../context/ToastContext';
-import { STORAGE_PREFIX } from '../../utils/storage';
+import { STORAGE_PREFIX, setStorageItem } from '../../utils/storage';
 import DashboardLayout from './DashboardLayout';
 
 async function renderShell(initialPath = '/') {
+  setStorageItem('auth_session', {
+    name: 'Priya Nair',
+    email: 'priya@acme.dev',
+    initials: 'PN',
+    demoSession: true,
+    authMethod: 'email',
+  });
+
   render(
     <MemoryRouter initialEntries={[initialPath]}>
-      <ToastProvider>
-        <Routes>
-          <Route element={<DashboardLayout />}>
-            <Route path="/" element={<div>Dashboard Body</div>} />
-            <Route path="/repositories/:id" element={<div>Repo Detail Body</div>} />
-            <Route path="/code-analyzer" element={<div>Code Analyzer Body</div>} />
-            <Route path="/settings" element={<div>Settings Body</div>} />
-          </Route>
-          <Route path="/login" element={<div>Login Screen</div>} />
-        </Routes>
-      </ToastProvider>
+      <AuthProvider simulatedDelayMs={0}>
+        <ToastProvider>
+          <Routes>
+            <Route element={<DashboardLayout />}>
+              <Route path="/" element={<div>Dashboard Body</div>} />
+              <Route path="/repositories/:id" element={<div>Repo Detail Body</div>} />
+              <Route path="/code-analyzer" element={<div>Code Analyzer Body</div>} />
+              <Route path="/settings" element={<div>Settings Body</div>} />
+            </Route>
+            <Route path="/login" element={<div>Login Screen</div>} />
+          </Routes>
+        </ToastProvider>
+      </AuthProvider>
     </MemoryRouter>
   );
 
-  // Wait for Navbar's initial async services (repositories + notifications) to settle
   await screen.findByRole('button', { name: /Notifications \(2 unread\)/i });
 }
 
 describe('Application shell (DashboardLayout, Sidebar, Navbar)', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    window.sessionStorage.clear();
   });
 
-  it('persists desktop sidebar collapse state in LocalStorage', async () => {
+  it('persists desktop sidebar collapse state in LocalStorage and renders logged-in user', async () => {
     await renderShell('/');
+
+    expect(screen.getAllByText('Priya Nair').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText('priya@acme.dev')).toBeInTheDocument();
 
     const collapseBtn = screen.getByRole('button', { name: /Collapse sidebar/i });
     fireEvent.click(collapseBtn);

@@ -1,21 +1,40 @@
 import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import App, { APP_ROUTES } from './App';
+import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
+import { setStorageItem } from './utils/storage';
 
-function renderApp(initialPath = '/') {
+function renderApp(initialPath = '/', { authenticated = true } = {}) {
+  if (authenticated) {
+    setStorageItem('auth_session', {
+      name: 'Priya Nair',
+      email: 'priya@acme.dev',
+      initials: 'PN',
+      demoSession: true,
+      authMethod: 'email',
+    });
+  }
+
   return render(
     <MemoryRouter initialEntries={[initialPath]}>
-      <ToastProvider>
-        <App />
-      </ToastProvider>
+      <AuthProvider simulatedDelayMs={0}>
+        <ToastProvider>
+          <App />
+        </ToastProvider>
+      </AuthProvider>
     </MemoryRouter>
   );
 }
 
 describe('App routing, shell isolation, and NotFound', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+  });
+
   it('uses guide phase numbering from Phase 3 through Phase 11', () => {
     const phasesByPath = Object.fromEntries(APP_ROUTES.map((r) => [r.path, r.phase]));
     expect(phasesByPath['/login']).toBe('Phase 3');
@@ -45,9 +64,10 @@ describe('App routing, shell isolation, and NotFound', () => {
     expect(screen.getByText('Placeholder · Phase 6')).toBeInTheDocument();
   });
 
-  it('keeps Login and Signup outside DashboardLayout', () => {
-    renderApp('/login');
+  it('keeps Login and Signup outside DashboardLayout when unauthenticated', () => {
+    renderApp('/login', { authenticated: false });
     expect(screen.queryByRole('complementary', { name: 'Workspace sidebar' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Welcome back');
     expect(document.title).toBe('Login — DevFlow AI');
   });
 
