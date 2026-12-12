@@ -50,3 +50,10 @@ HOW YOU MUST WORK
 - Do not add dependencies, change the stack, or rewrite earlier work without asking.
 - Run npm run build before calling a phase done.
 - If something is ambiguous, ask.
+
+DESIGN REFERENCE
+- The folder design/ holds Stitch exports (HTML and screenshots) for each page. Treat them as visual reference only.
+- Rebuild each page as React components using the locked stack. Do NOT paste the Stitch HTML in as is, and do not copy its hardcoded colours.
+- Map all colours to the palette tokens. If a Stitch screen conflicts with docs/SPEC.md or AGENTS.md, SPEC.md wins; tell me about the conflict.
+- Before building a page, look at its screenshot and HTML in design/ and describe what you will reuse.
+- If a page's design files are missing, say so and ask me before building it.

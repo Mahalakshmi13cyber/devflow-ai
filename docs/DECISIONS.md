@@ -40,3 +40,8 @@ This file records key product and technical decisions made across sessions so ev
 - **Date:** 2026-12-12
 - **Decision:** Every button and navigation link must produce visible feedback or navigate to a working view. No placeholder pages or dead links.
 - **Reason:** Ensures commercial SaaS polish and fulfills the quality requirement that all 9 pages and interactive controls work end to end.
+
+## 8. Stitch designs are reference only
+- **Date:** 2026-12-12
+- **Decision:** Stitch exports placed in `design/` (`.html` and `.png` pairs) are treated strictly as visual reference. Pages must be rebuilt as React components using the locked stack and mapped to our CSS palette tokens, with `docs/SPEC.md` winning on any conflict.
+- **Reason:** The exports are HTML/Tailwind scaffolds, not our React stack or palette tokens.

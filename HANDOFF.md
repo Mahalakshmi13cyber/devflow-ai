@@ -4,12 +4,14 @@
 2026-12-12 — Antigravity (Gemini 4 Hydrogen)
 
 ## Current phase and step
-Step 0 complete. Phase 0 (project scaffolding and setup) has not started yet. No application code has been written.
+Step 0b complete. Phase 0 (project scaffolding and setup) has not started yet. No application code has been written.
 
 ## Done and verified
 - Read `AGENTS.md` and `docs/SPEC.md`.
-- Created `HANDOFF.md`, `docs/DECISIONS.md`, `docs/BUILD_LOG.md`, and `.gitignore`.
-- Committed Step 0 shared context files to `main`.
+- Created `HANDOFF.md`, `docs/DECISIONS.md`, `docs/BUILD_LOG.md`, and `.gitignore` (Step 0).
+- Created `design/README.md` with expected `.html`/`.png` pairs and checklist table (`missing` / `added`).
+- Appended `DESIGN REFERENCE` rules to `AGENTS.md` and added Decision 8 (`Stitch designs are reference only`) to `docs/DECISIONS.md`.
+- Committed Step 0b (`step-0b: design folder and reference rules`) to `main`.
 
 ## In progress (half-done)
 None.
@@ -24,10 +26,11 @@ No code yet — `package.json` and Vite project have not been scaffolded yet.
 None.
 
 ## Files touched this session
-- `HANDOFF.md` (created)
-- `docs/DECISIONS.md` (created)
-- `docs/BUILD_LOG.md` (created)
-- `.gitignore` (created)
+- `design/README.md` (created)
+- `AGENTS.md` (appended `DESIGN REFERENCE` rules)
+- `docs/DECISIONS.md` (added Decision 8)
+- `docs/BUILD_LOG.md` (appended Step 0b entry)
+- `HANDOFF.md` (updated for Step 0b)
 
 ## Open questions for the human
-- Confirm readiness to proceed with Phase 0 plan (project scaffolding and base theme/layout setup) when ready.
+- Add Stitch `.html` and `.png` exports to `design/` and update `design/README.md` statuses as added, or confirm readiness to proceed with the Phase 0 plan.
