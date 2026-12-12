@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings — DevFlow AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'background': '#FFF4EC',
+                        'on-background': '#3B1F14',
+                        'surface': '#FFC9A8',
+                        'on-surface': '#3B1F14',
+                        'surface-card': '#FFFBFF',
+                        'on-surface-card': '#3B1F14',
+                        'surface-muted': '#FFEDE6',
+                        'on-surface-muted': '#603F32',
+                        'surface-peach-soft': '#FFDBCC',
+                        'on-surface-peach-soft': '#3B1F14',
+                        'primary': '#FF8A51',
+                        'on-primary': '#3B1F14',
+                        'primary-hover': '#E0723B',
+                        'primary-soft': '#FFEDE6',
+                        'on-primary-soft': '#571E00',
+                        'accent': '#E84A27',
+                        'on-accent': '#1A1A1A',
+                        'accent-soft': '#FFEDE9',
+                        'on-accent-soft': '#8B1900',
+                        'outline': '#CFA191',
+                        'outline-subtle': '#ECBCAB',
+                        'code-bg': '#2E150A',
+                        'on-code-bg': '#FFEDE6',
+                        'success': '#2E6B40',
+                        'on-success': '#FFFFFF',
+                        'success-soft': '#E7F5EC',
+                        'on-success-soft': '#1B4327',
+                        'warning': '#9F420B',
+                        'on-warning': '#FFFFFF',
+                        'warning-soft': '#FFDBCC',
+                        'on-warning-soft': '#571E00',
+                        'error': '#BA1A1A',
+                        'on-error': '#FFFFFF',
+                        'error-soft': '#FFDAD6',
+                        'on-error-soft': '#410002',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '32px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Alata"', 'sans-serif'],
+                        'headline': ['"Alata"', 'sans-serif'],
+                        'title': ['"Instrument Sans"', 'sans-serif'],
+                        'body': ['"Instrument Sans"', 'sans-serif'],
+                        'label': ['"Instrument Sans"', 'sans-serif'],
+                        'code': ['"Source Code Pro"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+                        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+                        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '400' }],
+                        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+                        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+                        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'code-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '250ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body antialiased">
+    <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <!-- Persistent Left Sidebar -->
+        <aside id="sidebar"
+            class="min-h-[1024px] w-60 bg-surface-muted border-r border-outline-subtle flex flex-col justify-between shrink-0 transition-all duration-state-change"
+            data-stitch-vh="min-h-[1024px]===min-h-screen">
+            <div class="flex flex-col gap-6 p-4">
+                <div class="flex items-center justify-between gap-2 px-1">
+                    <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5 text-on-background min-w-0">
+                        <span
+                            class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+                        </span>
+                        <span data-sidebar-label class="font-headline text-title-lg truncate">DevFlow AI</span>
+                    </a>
+                    <button type="button" onclick="toggleSidebar()" aria-label="Collapse sidebar"
+                        class="w-7 h-7 rounded hover:bg-surface inline-flex items-center justify-center text-on-surface-muted cursor-pointer shrink-0">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+                    </button>
+                </div>
+                <nav aria-label="Primary" class="flex flex-col gap-1">
+                    <a href="../dashboard/Dashboard.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">dashboard</span>
+                        <span data-sidebar-label>Dashboard</span>
+                    </a>
+                    <a href="../repositories/MyRepositories.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">folder_code</span>
+                        <span data-sidebar-label>Repositories</span>
+                    </a>
+                    <a href="../code-analyzer/CodeAnalyzer.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">troubleshoot</span>
+                        <span data-sidebar-label>Code Analyzer</span>
+                    </a>
+                    <a href="../security-center/SecurityOverview.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">shield_lock</span>
+                        <span data-sidebar-label>Security Center</span>
+                    </a>
+                    <a href="../ai-assistant/AIAssistant.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">smart_toy</span>
+                        <span data-sidebar-label>AI Assistant</span>
+                    </a>
+                    <a href="../documentation/DocumentationStudio.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">description</span>
+                        <span data-sidebar-label>Documentation</span>
+                    </a>
+                    <a href="../devops-center/DevOpsCenter.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">deployed_code</span>
+                        <span data-sidebar-label>DevOps Center</span>
+                    </a>
+                    <a href="../settings/Settings.html" aria-current="page"
+                        class="flex items-center gap-3 px-3 py-2 rounded bg-surface text-on-surface font-label text-label-md">
+                        <span class="material-symbols-outlined text-[19px] text-accent shrink-0"
+                            aria-hidden="true">settings</span>
+                        <span data-sidebar-label>Settings</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="p-4 border-t border-outline-subtle">
+                <a href="../settings/Settings.html"
+                    class="flex items-center gap-3 p-2 rounded hover:bg-surface-peach-soft transition-colors duration-state-change">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT-N_bGcg937KbwbxGFWZ5nko1YfthiiR8w9rP2__FxDJioVxE_Xn3iqOssl6v74ZDeXX0G6MLb_pdcQl_kNJAq2NNDRv7pPTzABn8A3hKVwQq4A85ymR5cQ-XhuIE40CSZ2s5ap16NBqEo1jbv9Ch2h7crbK2Y_Dm37gNSHA4mgxkMSdx96IiS5oQMn81ZA4-mneIm-zy6-HaBTEeaIwXjcUWzy-4ncaLaA-V5RsprDuCC8PuwYkeTFFh"
+                        alt="Arjun Mehta"
+                        class="w-8 h-8 rounded-full object-cover border border-outline-subtle shrink-0">
+                    <div data-sidebar-label class="min-w-0">
+                        <div class="font-label text-label-md text-on-background truncate">Arjun Mehta</div>
+                        <div class="font-body text-body-sm text-on-surface-muted truncate">arjun@devflow.ai</div>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="flex-1 min-w-0 flex flex-col">
+            <header
+                class="h-16 sticky top-0 z-30 bg-background border-b border-outline-subtle px-6 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="font-body text-body-sm text-on-surface-muted">DevFlow AI</span>
+                    <span class="text-outline">/</span>
+                    <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-background truncate">
+                        Settings</h1>
+                </div>
+                <div class="flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT-N_bGcg937KbwbxGFWZ5nko1YfthiiR8w9rP2__FxDJioVxE_Xn3iqOssl6v74ZDeXX0G6MLb_pdcQl_kNJAq2NNDRv7pPTzABn8A3hKVwQq4A85ymR5cQ-XhuIE40CSZ2s5ap16NBqEo1jbv9Ch2h7crbK2Y_Dm37gNSHA4mgxkMSdx96IiS5oQMn81ZA4-mneIm-zy6-HaBTEeaIwXjcUWzy-4ncaLaA-V5RsprDuCC8PuwYkeTFFh"
+                        alt="Profile" class="w-7 h-7 rounded-full object-cover border border-outline-subtle">
+                </div>
+            </header>
+
+            <main class="flex-1 p-6 lg:p-8 max-w-4xl w-full mx-auto flex flex-col gap-6">
+                <div>
+                    <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">
+                        Settings</h2>
+                    <p class="font-body text-body-md text-on-surface-muted">Manage your profile, security credentials,
+                        GitHub connection, and notification preferences.</p>
+                </div>
+
+                <!-- Profile Settings -->
+                <section class="bg-surface-card border border-outline-subtle rounded-md p-6 flex flex-col gap-4">
+                    <h3 class="font-title text-title-lg text-on-surface-card">Profile Settings</h3>
+                    <div class="flex items-center gap-4">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT-N_bGcg937KbwbxGFWZ5nko1YfthiiR8w9rP2__FxDJioVxE_Xn3iqOssl6v74ZDeXX0G6MLb_pdcQl_kNJAq2NNDRv7pPTzABn8A3hKVwQq4A85ymR5cQ-XhuIE40CSZ2s5ap16NBqEo1jbv9Ch2h7crbK2Y_Dm37gNSHA4mgxkMSdx96IiS5oQMn81ZA4-mneIm-zy6-HaBTEeaIwXjcUWzy-4ncaLaA-V5RsprDuCC8PuwYkeTFFh"
+                            alt="Arjun Mehta" class="w-16 h-16 rounded-full object-cover border border-outline-subtle">
+                        <div>
+                            <div class="font-title text-title-md">Arjun Mehta</div>
+                            <div class="font-body text-body-sm text-on-surface-muted">Staff Software Engineer</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <label class="flex flex-col gap-1.5">
+                            <span class="font-label text-label-md">Full Name</span>
+                            <input id="set-name" type="text" value="Arjun Mehta"
+                                class="px-3.5 py-2 rounded bg-background border border-outline-subtle font-body text-body-md">
+                        </label>
+                        <label class="flex flex-col gap-1.5">
+                            <span class="font-label text-label-md">Email</span>
+                            <input id="set-email" type="email" value="arjun@devflow.ai"
+                                class="px-3.5 py-2 rounded bg-background border border-outline-subtle font-body text-body-md">
+                        </label>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="button" onclick="saveToast(&#39;Profile settings saved.&#39;)"
+                            class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">Save
+                            Profile</button>
+                    </div>
+                </section>
+
+                <!-- Account Security -->
+                <section class="bg-surface-card border border-outline-subtle rounded-md p-6 flex flex-col gap-4">
+                    <h3 class="font-title text-title-lg text-on-surface-card">Account Security</h3>
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-2 border-b border-outline-subtle">
+                        <div>
+                            <div class="font-label text-label-md">Password</div>
+                            <div class="font-body text-body-sm text-on-surface-muted">Last changed 42 days ago</div>
+                        </div>
+                        <button type="button" onclick="saveToast(&#39;Password reset email dispatched.&#39;)"
+                            class="px-3.5 py-1.5 rounded bg-surface-muted hover:bg-surface font-label text-label-md cursor-pointer self-start">Change
+                            Password</button>
+                    </div>
+                    <div class="flex items-center justify-between py-2">
+                        <div>
+                            <div class="font-label text-label-md">Two-Factor Authentication (2FA)</div>
+                            <div class="font-body text-body-sm text-on-surface-muted">Protect your repositories with
+                                authenticator app codes</div>
+                        </div>
+                        <input type="checkbox" checked
+                            class="w-5 h-5 rounded text-primary focus:ring-primary cursor-pointer">
+                    </div>
+                </section>
+
+                <!-- GitHub Integration -->
+                <section
+                    class="bg-surface-card border border-outline-subtle rounded-md p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-title text-title-lg text-on-surface-card">GitHub Integration</h3>
+                        <p class="font-body text-body-sm text-on-surface-muted mt-1">Connected as <span
+                                class="font-code text-code-sm text-on-background">@arjun-dev</span> · <span
+                                id="gh-status" class="text-success font-medium">Connected</span></p>
+                    </div>
+                    <button type="button" onclick="toggleGithub()" id="gh-btn"
+                        class="px-4 py-2 rounded bg-accent text-on-accent font-label text-label-md cursor-pointer self-start">Disconnect</button>
+                </section>
+
+                <!-- Notification Preferences & Appearance -->
+                <section class="bg-surface-card border border-outline-subtle rounded-md p-6 flex flex-col gap-4">
+                    <h3 class="font-title text-title-lg text-on-surface-card">Notification Preferences &amp; Appearance
+                    </h3>
+                    <label class="flex items-center justify-between py-1 cursor-pointer">
+                        <span class="font-body text-body-md">Email notifications</span>
+                        <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary">
+                    </label>
+                    <label class="flex items-center justify-between py-1 cursor-pointer">
+                        <span class="font-body text-body-md">Security alerts (Critical &amp; High)</span>
+                        <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary">
+                    </label>
+                    <label class="flex items-center justify-between py-1 cursor-pointer">
+                        <span class="font-body text-body-md">Analysis completion alerts</span>
+                        <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary">
+                    </label>
+                    <div class="pt-3 border-t border-outline-subtle flex items-center justify-between">
+                        <span class="font-body text-body-md">Theme Preference</span>
+                        <select
+                            class="px-3 py-1.5 rounded bg-background border border-outline-subtle font-body text-body-sm">
+                            <option>DevFlow Warm Light (Default)</option>
+                            <option>Compact Density</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Account Management -->
+                <section
+                    class="bg-surface-card border border-outline-subtle rounded-md p-6 flex items-center justify-between">
+                    <div>
+                        <h3 class="font-title text-title-lg text-on-surface-card">Account Management</h3>
+                        <p class="font-body text-body-sm text-on-surface-muted">End your current browser session on this
+                            device.</p>
+                    </div>
+                    <a href="../auth/LoginAndSignup.html"
+                        class="px-4 py-2 rounded bg-surface-muted hover:bg-surface font-label text-label-md text-on-accent-soft">Sign
+                        out</a>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="settings-toast"
+        class="hidden fixed bottom-6 right-6 z-50 bg-code-bg text-on-code-bg px-4 py-3 rounded-md shadow-lg font-body text-body-sm">
+    </div>
+
+    <script>
+        function saveToast(msg) {
+            const t = document.getElementById('settings-toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 2500);
+        }
+        function toggleGithub() {
+            const st = document.getElementById('gh-status');
+            const btn = document.getElementById('gh-btn');
+            if (st.textContent === 'Connected') {
+                st.textContent = 'Disconnected';
+                st.className = 'text-accent font-medium';
+                btn.textContent = 'Reconnect GitHub';
+            } else {
+                st.textContent = 'Connected';
+                st.className = 'text-success font-medium';
+                btn.textContent = 'Disconnect';
+            }
+        }
+        function toggleSidebar() {
+            const sb = document.getElementById('sidebar');
+            const collapsed = sb.classList.toggle('w-[72px]');
+            sb.classList.toggle('w-60', !collapsed);
+            sb.querySelectorAll('[data-sidebar-label]').forEach(el => el.classList.toggle('hidden', collapsed));
+        }
+    </script>
+
+
+</body>
+
+</html>

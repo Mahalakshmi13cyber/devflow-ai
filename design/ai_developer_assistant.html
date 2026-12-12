@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Developer Assistant — DevFlow AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'background': '#FFF4EC',
+                        'on-background': '#3B1F14',
+                        'surface': '#FFC9A8',
+                        'on-surface': '#3B1F14',
+                        'surface-card': '#FFFBFF',
+                        'on-surface-card': '#3B1F14',
+                        'surface-muted': '#FFEDE6',
+                        'on-surface-muted': '#603F32',
+                        'surface-peach-soft': '#FFDBCC',
+                        'on-surface-peach-soft': '#3B1F14',
+                        'primary': '#FF8A51',
+                        'on-primary': '#3B1F14',
+                        'primary-hover': '#E0723B',
+                        'primary-soft': '#FFEDE6',
+                        'on-primary-soft': '#571E00',
+                        'accent': '#E84A27',
+                        'on-accent': '#1A1A1A',
+                        'accent-soft': '#FFEDE9',
+                        'on-accent-soft': '#8B1900',
+                        'outline': '#CFA191',
+                        'outline-subtle': '#ECBCAB',
+                        'code-bg': '#2E150A',
+                        'on-code-bg': '#FFEDE6',
+                        'success': '#2E6B40',
+                        'on-success': '#FFFFFF',
+                        'success-soft': '#E7F5EC',
+                        'on-success-soft': '#1B4327',
+                        'warning': '#9F420B',
+                        'on-warning': '#FFFFFF',
+                        'warning-soft': '#FFDBCC',
+                        'on-warning-soft': '#571E00',
+                        'error': '#BA1A1A',
+                        'on-error': '#FFFFFF',
+                        'error-soft': '#FFDAD6',
+                        'on-error-soft': '#410002',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '32px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Alata"', 'sans-serif'],
+                        'headline': ['"Alata"', 'sans-serif'],
+                        'title': ['"Instrument Sans"', 'sans-serif'],
+                        'body': ['"Instrument Sans"', 'sans-serif'],
+                        'label': ['"Instrument Sans"', 'sans-serif'],
+                        'code': ['"Source Code Pro"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+                        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+                        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '400' }],
+                        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+                        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+                        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'code-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '250ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body antialiased">
+    <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <!-- Persistent Left Sidebar -->
+        <aside id="sidebar"
+            class="min-h-[1024px] w-60 bg-surface-muted border-r border-outline-subtle flex flex-col justify-between shrink-0 transition-all duration-state-change"
+            data-stitch-vh="min-h-[1024px]===min-h-screen">
+            <div class="flex flex-col gap-6 p-4">
+                <div class="flex items-center justify-between gap-2 px-1">
+                    <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5 text-on-background min-w-0">
+                        <span
+                            class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+                        </span>
+                        <span data-sidebar-label class="font-headline text-title-lg truncate">DevFlow AI</span>
+                    </a>
+                    <button type="button" onclick="toggleSidebar()" aria-label="Collapse sidebar"
+                        class="w-7 h-7 rounded hover:bg-surface inline-flex items-center justify-center text-on-surface-muted cursor-pointer shrink-0">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+                    </button>
+                </div>
+                <nav aria-label="Primary" class="flex flex-col gap-1">
+                    <a href="../dashboard/Dashboard.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">dashboard</span>
+                        <span data-sidebar-label>Dashboard</span>
+                    </a>
+                    <a href="../repositories/MyRepositories.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">folder_code</span>
+                        <span data-sidebar-label>Repositories</span>
+                    </a>
+                    <a href="../code-analyzer/CodeAnalyzer.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">troubleshoot</span>
+                        <span data-sidebar-label>Code Analyzer</span>
+                    </a>
+                    <a href="../security-center/SecurityOverview.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">shield_lock</span>
+                        <span data-sidebar-label>Security Center</span>
+                    </a>
+                    <a href="../ai-assistant/AIAssistant.html" aria-current="page"
+                        class="flex items-center gap-3 px-3 py-2 rounded bg-surface text-on-surface font-label text-label-md">
+                        <span class="material-symbols-outlined text-[19px] text-accent shrink-0"
+                            aria-hidden="true">smart_toy</span>
+                        <span data-sidebar-label>AI Assistant</span>
+                    </a>
+                    <a href="../documentation/DocumentationStudio.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">description</span>
+                        <span data-sidebar-label>Documentation</span>
+                    </a>
+                    <a href="../devops-center/DevOpsCenter.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">deployed_code</span>
+                        <span data-sidebar-label>DevOps Center</span>
+                    </a>
+                    <a href="../settings/Settings.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">settings</span>
+                        <span data-sidebar-label>Settings</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="p-4 border-t border-outline-subtle">
+                <a href="../settings/Settings.html"
+                    class="flex items-center gap-3 p-2 rounded hover:bg-surface-peach-soft transition-colors duration-state-change">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT-N_bGcg937KbwbxGFWZ5nko1YfthiiR8w9rP2__FxDJioVxE_Xn3iqOssl6v74ZDeXX0G6MLb_pdcQl_kNJAq2NNDRv7pPTzABn8A3hKVwQq4A85ymR5cQ-XhuIE40CSZ2s5ap16NBqEo1jbv9Ch2h7crbK2Y_Dm37gNSHA4mgxkMSdx96IiS5oQMn81ZA4-mneIm-zy6-HaBTEeaIwXjcUWzy-4ncaLaA-V5RsprDuCC8PuwYkeTFFh"
+                        alt="Arjun Mehta"
+                        class="w-8 h-8 rounded-full object-cover border border-outline-subtle shrink-0">
+                    <div data-sidebar-label class="min-w-0">
+                        <div class="font-label text-label-md text-on-background truncate">Arjun Mehta</div>
+                        <div class="font-body text-body-sm text-on-surface-muted truncate">arjun@devflow.ai</div>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="flex-1 min-w-0 flex flex-col">
+            <header
+                class="h-16 sticky top-0 z-30 bg-background border-b border-outline-subtle px-6 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="font-body text-body-sm text-on-surface-muted">DevFlow AI</span>
+                    <span class="text-outline">/</span>
+                    <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-background truncate">
+                        AI Developer Assistant</h1>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="../settings/Settings.html"
+                        class="flex items-center gap-2 pl-1 pr-2 py-1 rounded bg-surface-card border border-outline-subtle hover:bg-surface-muted">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT-N_bGcg937KbwbxGFWZ5nko1YfthiiR8w9rP2__FxDJioVxE_Xn3iqOssl6v74ZDeXX0G6MLb_pdcQl_kNJAq2NNDRv7pPTzABn8A3hKVwQq4A85ymR5cQ-XhuIE40CSZ2s5ap16NBqEo1jbv9Ch2h7crbK2Y_Dm37gNSHA4mgxkMSdx96IiS5oQMn81ZA4-mneIm-zy6-HaBTEeaIwXjcUWzy-4ncaLaA-V5RsprDuCC8PuwYkeTFFh"
+                            alt="Profile" class="w-7 h-7 rounded-full object-cover">
+                    </a>
+                </div>
+            </header>
+
+            <main class="flex-1 p-6 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Conversation History Sidebar -->
+                <aside
+                    class="lg:col-span-3 bg-surface-card border border-outline-subtle rounded-md p-4 flex flex-col gap-4">
+                    <button type="button" onclick="newChat()"
+                        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                        <span>New Chat</span>
+                    </button>
+                    <div class="font-label text-label-sm text-on-surface-muted">Recent Conversations</div>
+                    <ul class="flex flex-col gap-1 text-body-sm">
+                        <li><button type="button"
+                                class="w-full text-left px-3 py-2 rounded bg-surface text-on-surface font-medium truncate cursor-pointer">Repository
+                                architecture walkthrough</button></li>
+                        <li><button type="button"
+                                class="w-full text-left px-3 py-2 rounded hover:bg-surface-muted text-on-surface-muted truncate cursor-pointer">JWT
+                                auth middleware audit</button></li>
+                        <li><button type="button"
+                                class="w-full text-left px-3 py-2 rounded hover:bg-surface-muted text-on-surface-muted truncate cursor-pointer">Unit
+                                tests for Stripe retries</button></li>
+                        <li><button type="button"
+                                class="w-full text-left px-3 py-2 rounded hover:bg-surface-muted text-on-surface-muted truncate cursor-pointer">Optimize
+                                AST parser memory</button></li>
+                    </ul>
+                </aside>
+
+                <!-- Chat Panel -->
+                <section
+                    class="lg:col-span-9 bg-surface-card border border-outline-subtle rounded-md flex flex-col min-h-[680px]">
+                    <!-- Chat Messages -->
+                    <div id="chat-messages" class="flex-1 p-6 flex flex-col gap-5 overflow-y-auto">
+                        <!-- AI Welcome Message -->
+                        <div class="flex items-start gap-3 max-w-3xl">
+                            <div
+                                class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+                            </div>
+                            <div
+                                class="bg-surface-muted border border-outline-subtle rounded-md p-4 flex flex-col gap-2">
+                                <p class="font-body text-body-md text-on-background">Hello! I have indexed your 12
+                                    connected repositories. Ask me to explain architecture, trace bugs, optimize
+                                    functions, or generate unit tests.</p>
+                                <div class="flex justify-end">
+                                    <button type="button" onclick="copyText(this)"
+                                        class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-muted hover:text-on-background cursor-pointer">
+                                        <span class="material-symbols-outlined text-[14px]"
+                                            aria-hidden="true">content_copy</span> Copy
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Message -->
+                        <div class="flex items-start gap-3 justify-end">
+                            <div class="bg-surface text-on-surface rounded-md p-4 max-w-2xl">
+                                <p class="font-body text-body-md">Explain my repository architecture for
+                                    devflow-core-api.</p>
+                            </div>
+                            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT-N_bGcg937KbwbxGFWZ5nko1YfthiiR8w9rP2__FxDJioVxE_Xn3iqOssl6v74ZDeXX0G6MLb_pdcQl_kNJAq2NNDRv7pPTzABn8A3hKVwQq4A85ymR5cQ-XhuIE40CSZ2s5ap16NBqEo1jbv9Ch2h7crbK2Y_Dm37gNSHA4mgxkMSdx96IiS5oQMn81ZA4-mneIm-zy6-HaBTEeaIwXjcUWzy-4ncaLaA-V5RsprDuCC8PuwYkeTFFh"
+                                alt="User" class="w-8 h-8 rounded-full object-cover shrink-0">
+                        </div>
+
+                        <!-- AI Detailed Response -->
+                        <div class="flex items-start gap-3 max-w-3xl">
+                            <div
+                                class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+                            </div>
+                            <div
+                                class="bg-surface-muted border border-outline-subtle rounded-md p-4 flex flex-col gap-2">
+                                <p class="font-body text-body-md text-on-background"><strong
+                                        class="font-semibold">devflow-core-api</strong> follows a layered service
+                                    architecture:</p>
+                                <ul
+                                    class="list-disc pl-5 font-body text-body-sm text-on-surface-muted flex flex-col gap-1">
+                                    <li><code class="font-code text-code-sm">routes/webhooks.js</code> ingests GitHub
+                                        push &amp; PR events with HMAC verification.</li>
+                                    <li><code class="font-code text-code-sm">services/astParser.js</code> builds syntax
+                                        trees and dispatches static rules.</li>
+                                    <li><code class="font-code text-code-sm">controllers/auth.js</code> manages session
+                                        tokens and role-based access.</li>
+                                </ul>
+                                <div class="flex justify-end">
+                                    <button type="button" onclick="copyText(this)"
+                                        class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-muted hover:text-on-background cursor-pointer">
+                                        <span class="material-symbols-outlined text-[14px]"
+                                            aria-hidden="true">content_copy</span> Copy
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Typing Indicator -->
+                    <div id="typing-indicator" class="hidden px-6 pb-2 font-body text-body-sm text-on-surface-muted">
+                        DevFlow AI is thinking...
+                    </div>
+
+                    <!-- Suggested Questions + Input -->
+                    <div class="p-4 border-t border-outline-subtle flex flex-col gap-3 bg-background/60">
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="askSuggested(this.textContent)"
+                                class="px-3 py-1 rounded-full bg-surface-muted hover:bg-surface border border-outline-subtle font-body text-body-sm cursor-pointer transition-colors duration-state-change">Explain
+                                my repository architecture.</button>
+                            <button type="button" onclick="askSuggested(this.textContent)"
+                                class="px-3 py-1 rounded-full bg-surface-muted hover:bg-surface border border-outline-subtle font-body text-body-sm cursor-pointer transition-colors duration-state-change">Find
+                                potential bugs in my code.</button>
+                            <button type="button" onclick="askSuggested(this.textContent)"
+                                class="px-3 py-1 rounded-full bg-surface-muted hover:bg-surface border border-outline-subtle font-body text-body-sm cursor-pointer transition-colors duration-state-change">Explain
+                                the authentication logic.</button>
+                            <button type="button" onclick="askSuggested(this.textContent)"
+                                class="px-3 py-1 rounded-full bg-surface-muted hover:bg-surface border border-outline-subtle font-body text-body-sm cursor-pointer transition-colors duration-state-change">How
+                                can I optimize this function?</button>
+                            <button type="button" onclick="askSuggested(this.textContent)"
+                                class="px-3 py-1 rounded-full bg-surface-muted hover:bg-surface border border-outline-subtle font-body text-body-sm cursor-pointer transition-colors duration-state-change">Generate
+                                unit tests for my code.</button>
+                            <button type="button" onclick="askSuggested(this.textContent)"
+                                class="px-3 py-1 rounded-full bg-surface-muted hover:bg-surface border border-outline-subtle font-body text-body-sm cursor-pointer transition-colors duration-state-change">Explain
+                                my project dependencies.</button>
+                        </div>
+                        <form onsubmit="sendChat(event)" class="flex items-center gap-2">
+                            <input id="chat-input" type="text"
+                                placeholder="Ask DevFlow AI about your code, bugs, or tests..."
+                                class="flex-1 px-4 py-2.5 rounded bg-surface-card border border-outline-subtle font-body text-body-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                            <button type="submit"
+                                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+                                <span>Send</span>
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                            </button>
+                        </form>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script data-stitch-original-script="436c3ddfd291cda6===../../images/avatar_developer.jpg">
+        const mockReplies = {
+            'Find potential bugs in my code.': 'I found 2 high-impact bugs in controllers/auth.js: an unparameterized SQL query on line 6 and a loose == comparison on line 7 that can mis-evaluate empty arrays.',
+            'Explain the authentication logic.': 'Authentication uses Bearer JWT tokens verified in middleware/auth.js, backed by a rotating signing key and a 15-minute access window.',
+            'How can I optimize this function?': 'Replace SELECT * with explicit columns (id, role), add a Redis lookup cache for active session tokens, and short-circuit missing headers before querying.',
+            'Generate unit tests for my code.': 'Here is a Jest spec: test("returns 401 when Authorization header is missing", async () => { const res = await request(app).get("/session"); expect(res.status).toBe(401); });',
+            'Explain my project dependencies.': 'Your core stack runs Express 4.19, pg 8.11 for PostgreSQL pooling, and jsonwebtoken 9.0 for token verification.'
+        };
+
+        function appendMessage(text, isUser) {
+            const box = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            if (isUser) {
+                div.className = 'flex items-start gap-3 justify-end';
+                div.innerHTML = `<div class="bg-surface text-on-surface rounded-md p-4 max-w-2xl"><p class="font-body text-body-md">${text}</p></div><img src="https://lh3.googleusercontent.com/aida/ALJJyrCT-N_bGcg937KbwbxGFWZ5nko1YfthiiR8w9rP2__FxDJioVxE_Xn3iqOssl6v74ZDeXX0G6MLb_pdcQl_kNJAq2NNDRv7pPTzABn8A3hKVwQq4A85ymR5cQ-XhuIE40CSZ2s5ap16NBqEo1jbv9Ch2h7crbK2Y_Dm37gNSHA4mgxkMSdx96IiS5oQMn81ZA4-mneIm-zy6-HaBTEeaIwXjcUWzy-4ncaLaA-V5RsprDuCC8PuwYkeTFFh" alt="User" class="w-8 h-8 rounded-full object-cover shrink-0">`;
+            } else {
+                div.className = 'flex items-start gap-3 max-w-3xl';
+                div.innerHTML = `<div class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span></div><div class="bg-surface-muted border border-outline-subtle rounded-md p-4 flex flex-col gap-2"><p class="font-body text-body-md text-on-background">${text}</p><div class="flex justify-end"><button type="button" onclick="copyText(this)" class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-muted hover:text-on-background cursor-pointer"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">content_copy</span> Copy</button></div></div>`;
+            }
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function sendChat(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const q = input.value.trim();
+            if (!q) return;
+            input.value = '';
+            askSuggested(q);
+        }
+
+        function askSuggested(q) {
+            appendMessage(q, true);
+            const typing = document.getElementById('typing-indicator');
+            typing.classList.remove('hidden');
+            setTimeout(() => {
+                typing.classList.add('hidden');
+                const reply = mockReplies[q] || 'Based on your repository index, that module is healthy. I recommend adding parameterized queries and unit coverage for edge cases.';
+                appendMessage(reply, false);
+            }, 600);
+        }
+
+        function newChat() {
+            document.getElementById('chat-messages').innerHTML = '';
+            appendMessage('Started a fresh session. Which repository or file should we inspect?', false);
+        }
+
+        function copyText(btn) {
+            const p = btn.closest('div.bg-surface-muted').querySelector('p');
+            if (p && navigator.clipboard) navigator.clipboard.writeText(p.textContent).catch(() => { });
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">content_copy</span> Copy'; }, 1500);
+        }
+
+        function toggleSidebar() {
+            const sb = document.getElementById('sidebar');
+            const collapsed = sb.classList.toggle('w-[72px]');
+            sb.classList.toggle('w-60', !collapsed);
+            sb.querySelectorAll('[data-sidebar-label]').forEach(el => el.classList.toggle('hidden', collapsed));
+        }
+    </script>
+
+
+</body>
+
+</html>

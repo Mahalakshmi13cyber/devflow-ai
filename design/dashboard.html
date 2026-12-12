@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — DevFlow AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'background': '#FFF4EC',
+                        'on-background': '#3B1F14',
+                        'surface': '#FFC9A8',
+                        'on-surface': '#3B1F14',
+                        'surface-card': '#FFFBFF',
+                        'on-surface-card': '#3B1F14',
+                        'surface-muted': '#FFEDE6',
+                        'on-surface-muted': '#603F32',
+                        'surface-peach-soft': '#FFDBCC',
+                        'on-surface-peach-soft': '#3B1F14',
+                        'primary': '#FF8A51',
+                        'on-primary': '#3B1F14',
+                        'primary-hover': '#E0723B',
+                        'primary-soft': '#FFEDE6',
+                        'on-primary-soft': '#571E00',
+                        'accent': '#E84A27',
+                        'on-accent': '#1A1A1A',
+                        'accent-soft': '#FFEDE9',
+                        'on-accent-soft': '#8B1900',
+                        'outline': '#CFA191',
+                        'outline-subtle': '#ECBCAB',
+                        'code-bg': '#2E150A',
+                        'on-code-bg': '#FFEDE6',
+                        'success': '#2E6B40',
+                        'on-success': '#FFFFFF',
+                        'success-soft': '#E7F5EC',
+                        'on-success-soft': '#1B4327',
+                        'warning': '#9F420B',
+                        'on-warning': '#FFFFFF',
+                        'warning-soft': '#FFDBCC',
+                        'on-warning-soft': '#571E00',
+                        'error': '#BA1A1A',
+                        'on-error': '#FFFFFF',
+                        'error-soft': '#FFDAD6',
+                        'on-error-soft': '#410002',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '32px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Alata"', 'sans-serif'],
+                        'headline': ['"Alata"', 'sans-serif'],
+                        'title': ['"Instrument Sans"', 'sans-serif'],
+                        'body': ['"Instrument Sans"', 'sans-serif'],
+                        'label': ['"Instrument Sans"', 'sans-serif'],
+                        'code': ['"Source Code Pro"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+                        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+                        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '400' }],
+                        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+                        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+                        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'code-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '250ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body antialiased">
+    <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <!-- Persistent Left Sidebar -->
+        <aside id="sidebar"
+            class="min-h-[1024px] w-60 bg-surface-muted border-r border-outline-subtle flex flex-col justify-between shrink-0 transition-all duration-state-change"
+            data-stitch-vh="min-h-[1024px]===min-h-screen">
+            <div class="flex flex-col gap-6 p-4">
+                <!-- Logo & Collapse -->
+                <div class="flex items-center justify-between gap-2 px-1">
+                    <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5 text-on-background min-w-0">
+                        <span
+                            class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+                        </span>
+                        <span data-sidebar-label class="font-headline text-title-lg truncate">DevFlow AI</span>
+                    </a>
+                    <button type="button" onclick="toggleSidebar()" aria-label="Collapse sidebar"
+                        class="w-7 h-7 rounded hover:bg-surface inline-flex items-center justify-center text-on-surface-muted cursor-pointer shrink-0">
+                        <span id="sidebar-collapse-icon" class="material-symbols-outlined text-[18px]"
+                            aria-hidden="true">dock_to_right</span>
+                    </button>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav aria-label="Primary" class="flex flex-col gap-1">
+                    <a href="../dashboard/Dashboard.html" aria-current="page"
+                        class="flex items-center gap-3 px-3 py-2 rounded bg-surface text-on-surface font-label text-label-md">
+                        <span class="material-symbols-outlined text-[19px] text-accent shrink-0"
+                            aria-hidden="true">dashboard</span>
+                        <span data-sidebar-label>Dashboard</span>
+                    </a>
+                    <a href="../repositories/MyRepositories.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">folder_code</span>
+                        <span data-sidebar-label>Repositories</span>
+                    </a>
+                    <a href="../code-analyzer/CodeAnalyzer.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">troubleshoot</span>
+                        <span data-sidebar-label>Code Analyzer</span>
+                    </a>
+                    <a href="../security-center/SecurityOverview.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">shield_lock</span>
+                        <span data-sidebar-label>Security Center</span>
+                    </a>
+                    <a href="../ai-assistant/AIAssistant.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">smart_toy</span>
+                        <span data-sidebar-label>AI Assistant</span>
+                    </a>
+                    <a href="../documentation/DocumentationStudio.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">description</span>
+                        <span data-sidebar-label>Documentation</span>
+                    </a>
+                    <a href="../devops-center/DevOpsCenter.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">deployed_code</span>
+                        <span data-sidebar-label>DevOps Center</span>
+                    </a>
+                    <a href="../settings/Settings.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">settings</span>
+                        <span data-sidebar-label>Settings</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Bottom User Profile -->
+            <div class="p-4 border-t border-outline-subtle">
+                <a href="../settings/Settings.html"
+                    class="flex items-center gap-3 p-2 rounded hover:bg-surface-peach-soft transition-colors duration-state-change">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT-N_bGcg937KbwbxGFWZ5nko1YfthiiR8w9rP2__FxDJioVxE_Xn3iqOssl6v74ZDeXX0G6MLb_pdcQl_kNJAq2NNDRv7pPTzABn8A3hKVwQq4A85ymR5cQ-XhuIE40CSZ2s5ap16NBqEo1jbv9Ch2h7crbK2Y_Dm37gNSHA4mgxkMSdx96IiS5oQMn81ZA4-mneIm-zy6-HaBTEeaIwXjcUWzy-4ncaLaA-V5RsprDuCC8PuwYkeTFFh"
+                        alt="Arjun Mehta"
+                        class="w-8 h-8 rounded-full object-cover border border-outline-subtle shrink-0">
+                    <div data-sidebar-label class="min-w-0">
+                        <div class="font-label text-label-md text-on-background truncate">Arjun Mehta</div>
+                        <div class="font-body text-body-sm text-on-surface-muted truncate">arjun@devflow.ai</div>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="flex-1 min-w-0 flex flex-col">
+            <!-- Top Navigation Bar -->
+            <header
+                class="h-16 sticky top-0 z-30 bg-background border-b border-outline-subtle px-6 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="font-body text-body-sm text-on-surface-muted">DevFlow AI</span>
+                    <span class="text-outline">/</span>
+                    <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-background truncate">
+                        Dashboard</h1>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <label class="hidden md:flex items-center relative w-64">
+                        <span
+                            class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none"
+                            aria-hidden="true">search</span>
+                        <input type="search" placeholder="Search repos, issues, docs..."
+                            class="w-full pl-9 pr-3 py-1.5 rounded bg-surface-card border border-outline-subtle font-body text-body-sm text-on-surface-card placeholder:text-on-surface-muted/60 focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                    </label>
+
+                    <!-- Notification Button + Dropdown -->
+                    <div class="relative">
+                        <button type="button" onclick="toggleDropdown(&#39;notif-menu&#39;)" aria-label="Notifications"
+                            class="w-9 h-9 rounded bg-surface-card border border-outline-subtle hover:bg-surface-muted inline-flex items-center justify-center relative cursor-pointer">
+                            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">notifications</span>
+                            <span class="w-2 h-2 rounded-full bg-accent absolute top-1.5 right-1.5"></span>
+                        </button>
+                        <div id="notif-menu"
+                            class="hidden absolute right-0 mt-2 w-72 bg-surface-card border border-outline-subtle rounded-md shadow-lg p-3 z-40">
+                            <div
+                                class="font-label text-label-md text-on-background pb-2 border-b border-outline-subtle">
+                                Notifications</div>
+                            <div class="divide-y divide-outline-subtle text-body-sm">
+                                <div class="py-2.5"><span class="font-label text-accent">Critical:</span> SQL injection
+                                    risk in <span class="font-code text-code-sm">billing-service</span></div>
+                                <div class="py-2.5">PR #412 analysis completed — Score <span
+                                        class="font-code text-code-sm tabular-nums">91/100</span></div>
+                                <div class="py-2.5">Pipeline <span class="font-code text-code-sm">deploy-prod</span>
+                                    succeeded in 1m 42s</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="toggleDropdown(&#39;help-menu&#39;)" aria-label="Help"
+                        class="w-9 h-9 rounded bg-surface-card border border-outline-subtle hover:bg-surface-muted inline-flex items-center justify-center cursor-pointer">
+                        <span class="material-symbols-outlined text-[19px]" aria-hidden="true">help</span>
+                    </button>
+
+                    <!-- Profile Dropdown -->
+                    <div class="relative">
+                        <button type="button" onclick="toggleDropdown(&#39;profile-menu&#39;)"
+                            class="flex items-center gap-2 pl-1 pr-2 py-1 rounded bg-surface-card border border-outline-subtle hover:bg-surface-muted cursor-pointer">
+                            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT-N_bGcg937KbwbxGFWZ5nko1YfthiiR8w9rP2__FxDJioVxE_Xn3iqOssl6v74ZDeXX0G6MLb_pdcQl_kNJAq2NNDRv7pPTzABn8A3hKVwQq4A85ymR5cQ-XhuIE40CSZ2s5ap16NBqEo1jbv9Ch2h7crbK2Y_Dm37gNSHA4mgxkMSdx96IiS5oQMn81ZA4-mneIm-zy6-HaBTEeaIwXjcUWzy-4ncaLaA-V5RsprDuCC8PuwYkeTFFh"
+                                alt="Profile" class="w-7 h-7 rounded-full object-cover">
+                            <span class="material-symbols-outlined text-[16px] text-on-surface-muted"
+                                aria-hidden="true">expand_more</span>
+                        </button>
+                        <div id="profile-menu"
+                            class="hidden absolute right-0 mt-2 w-48 bg-surface-card border border-outline-subtle rounded-md shadow-lg py-1.5 z-40">
+                            <a href="../settings/Settings.html"
+                                class="block px-4 py-2 font-body text-body-sm hover:bg-surface-muted">Profile &amp;
+                                Settings</a>
+                            <a href="../auth/LoginAndSignup.html"
+                                class="block px-4 py-2 font-body text-body-sm text-accent hover:bg-surface-muted">Sign
+                                out</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="flex-1 p-6 lg:p-8 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+                <!-- Welcome Banner -->
+                <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex flex-col gap-1">
+                        <h2 data-design-text-token="headline-lg"
+                            class="font-headline text-headline-lg text-on-background">Good morning, Developer!</h2>
+                        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                            Here&#39;s your development overview.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="../repositories/MyRepositories.html"
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+                            <span>Connect Repository</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- 4 Summary Cards -->
+                <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+                    <article data-component-id="card-elevated" data-component-type="card"
+                        data-component-variant="elevated"
+                        class="bg-surface-card border border-outline-subtle rounded-md p-5 flex flex-col justify-between gap-3">
+                        <header class="flex items-center justify-between">
+                            <span data-design-text-token="label-md"
+                                class="font-label text-label-md text-on-surface-muted">Total Repositories</span>
+                            <span
+                                class="w-8 h-8 rounded bg-surface-muted text-on-background inline-flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[18px]"
+                                    aria-hidden="true">folder_code</span>
+                            </span>
+                        </header>
+                        <div class="flex items-baseline justify-between">
+                            <span data-design-text-token="display-lg"
+                                class="font-headline text-display-lg text-on-background tabular-nums">12</span>
+                            <span
+                                class="font-label text-label-sm px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft">+2
+                                this week</span>
+                        </div>
+                    </article>
+
+                    <article data-component-id="card-elevated" data-component-type="card"
+                        data-component-variant="elevated"
+                        class="bg-surface-card border border-outline-subtle rounded-md p-5 flex flex-col justify-between gap-3">
+                        <header class="flex items-center justify-between">
+                            <span data-design-text-token="label-md"
+                                class="font-label text-label-md text-on-surface-muted">Issues Detected</span>
+                            <span
+                                class="w-8 h-8 rounded bg-warning-soft text-on-warning-soft inline-flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bug_report</span>
+                            </span>
+                        </header>
+                        <div class="flex items-baseline justify-between">
+                            <span data-design-text-token="display-lg"
+                                class="font-headline text-display-lg text-on-background tabular-nums">38</span>
+                            <span
+                                class="font-label text-label-sm px-2 py-0.5 rounded-full bg-surface text-on-surface">-6
+                                resolved</span>
+                        </div>
+                    </article>
+
+                    <article data-component-id="card-elevated" data-component-type="card"
+                        data-component-variant="elevated"
+                        class="bg-surface-card border border-outline-subtle rounded-md p-5 flex flex-col justify-between gap-3">
+                        <header class="flex items-center justify-between">
+                            <span data-design-text-token="label-md"
+                                class="font-label text-label-md text-on-surface-muted">Code Quality Score</span>
+                            <span
+                                class="w-8 h-8 rounded bg-surface text-on-accent-soft inline-flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+                            </span>
+                        </header>
+                        <div class="flex items-baseline justify-between">
+                            <span data-design-text-token="display-lg"
+                                class="font-headline text-display-lg text-on-background tabular-nums">87<span
+                                    class="text-title-lg text-on-surface-muted">/100</span></span>
+                            <span
+                                class="font-label text-label-sm px-2 py-0.5 rounded-full bg-surface text-on-surface">+4.8%</span>
+                        </div>
+                    </article>
+
+                    <article data-component-id="card-elevated" data-component-type="card"
+                        data-component-variant="elevated"
+                        class="bg-surface-card border border-outline-subtle rounded-md p-5 flex flex-col justify-between gap-3">
+                        <header class="flex items-center justify-between">
+                            <span data-design-text-token="label-md"
+                                class="font-label text-label-md text-on-surface-muted">Security Alerts</span>
+                            <span
+                                class="w-8 h-8 rounded bg-accent-soft text-on-accent-soft inline-flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">gpp_maybe</span>
+                            </span>
+                        </header>
+                        <div class="flex items-baseline justify-between">
+                            <span data-design-text-token="display-lg"
+                                class="font-headline text-display-lg text-on-accent-soft tabular-nums">5</span>
+                            <span
+                                class="font-label text-label-sm px-2 py-0.5 rounded-full bg-accent-soft text-on-accent-soft">2
+                                critical</span>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Charts Row: A. Code Quality Overview & B. Issues Distribution -->
+                <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- A. Code Quality Overview (Line Chart) -->
+                    <article
+                        class="lg:col-span-7 bg-surface-card border border-outline-subtle rounded-md p-6 flex flex-col gap-4">
+                        <header class="flex items-start justify-between gap-4">
+                            <div>
+                                <h3 data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-on-surface-card">Code Quality Overview</h3>
+                                <p data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-on-surface-muted">Composite maintainability &amp;
+                                    test coverage over the last 7 days</p>
+                            </div>
+                            <div class="text-right">
+                                <span
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm tabular-nums">
+                                    <span class="material-symbols-outlined text-[14px]"
+                                        aria-hidden="true">trending_up</span>
+                                    +14.2% improvement
+                                </span>
+                            </div>
+                        </header>
+                        <div class="w-full h-56 pt-2">
+                            <svg viewBox="0 0 600 200" class="w-full h-full overflow-visible" role="img"
+                                aria-label="Code quality 7-day trend chart">
+                                <!-- Grid lines -->
+                                <g stroke="#ECBCAB" stroke-dasharray="4 4" stroke-width="1">
+                                    <line x1="40" y1="20" x2="580" y2="20"></line>
+                                    <line x1="40" y1="65" x2="580" y2="65"></line>
+                                    <line x1="40" y1="110" x2="580" y2="110"></line>
+                                    <line x1="40" y1="155" x2="580" y2="155"></line>
+                                </g>
+                                <!-- Y-axis labels -->
+                                <g fill="#603F32" font-family="Source Code Pro, monospace" font-size="11">
+                                    <text x="6" y="24">100</text>
+                                    <text x="14" y="69">85</text>
+                                    <text x="14" y="114">70</text>
+                                    <text x="14" y="159">55</text>
+                                </g>
+                                <!-- Area fill -->
+                                <polygon fill="#FFC9A8" fill-opacity="0.35"
+                                    points="50,126 138,114 226,104 314,88 402,76 490,62 570,48 570,155 50,155">
+                                </polygon>
+                                <!-- Line -->
+                                <polyline fill="none" stroke="#E84A27" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round" points="50,126 138,114 226,104 314,88 402,76 490,62 570,48">
+                                </polyline>
+                                <!-- Data points -->
+                                <g fill="#FF8A51" stroke="#3B1F14" stroke-width="2">
+                                    <circle cx="50" cy="126" r="4.5"></circle>
+                                    <circle cx="138" cy="114" r="4.5"></circle>
+                                    <circle cx="226" cy="104" r="4.5"></circle>
+                                    <circle cx="314" cy="88" r="4.5"></circle>
+                                    <circle cx="402" cy="76" r="4.5"></circle>
+                                    <circle cx="490" cy="62" r="4.5"></circle>
+                                    <circle cx="570" cy="48" r="5.5" fill="#E84A27"></circle>
+                                </g>
+                                <!-- X-axis labels -->
+                                <g fill="#603F32" font-family="Instrument Sans, sans-serif" font-size="11"
+                                    text-anchor="middle">
+                                    <text x="50" y="182">Nov 26</text><text x="138" y="182">Nov 27</text><text x="226"
+                                        y="182">Nov 28</text>
+                                    <text x="314" y="182">Nov 29</text><text x="402" y="182">Nov 30</text><text x="490"
+                                        y="182">Dec 01</text>
+                                    <text x="570" y="182" font-weight="600" fill="#3B1F14">Today (87)</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </article>
+
+                    <!-- B. Issues Distribution (Pie / Donut Chart) -->
+                    <article
+                        class="lg:col-span-5 bg-surface-card border border-outline-subtle rounded-md p-6 flex flex-col justify-between gap-4">
+                        <header>
+                            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">
+                                Issues Distribution</h3>
+                            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">38
+                                active findings across 12 repositories</p>
+                        </header>
+                        <div class="flex flex-col sm:flex-row items-center gap-6 my-auto">
+                            <div class="relative w-44 h-44 shrink-0">
+                                <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90" role="img"
+                                    aria-label="Issues distribution pie chart">
+                                    <circle cx="50" cy="50" r="36" fill="none" stroke="#FFEDE6" stroke-width="18">
+                                    </circle>
+                                    <!-- Bugs: 14 (36.8%) -> 83.2 -->
+                                    <circle cx="50" cy="50" r="36" fill="none" stroke="#E84A27" stroke-width="18"
+                                        stroke-dasharray="83.2 226.2" stroke-dashoffset="0"></circle>
+                                    <!-- Code Smells: 12 (31.6%) -> 71.5 -->
+                                    <circle cx="50" cy="50" r="36" fill="none" stroke="#FF8A51" stroke-width="18"
+                                        stroke-dasharray="71.5 226.2" stroke-dashoffset="-83.2"></circle>
+                                    <!-- Vulnerabilities: 5 (13.2%) -> 29.8 -->
+                                    <circle cx="50" cy="50" r="36" fill="none" stroke="#3B1F14" stroke-width="18"
+                                        stroke-dasharray="29.8 226.2" stroke-dashoffset="-154.7"></circle>
+                                    <!-- Performance Issues: 7 (18.4%) -> 41.7 -->
+                                    <circle cx="50" cy="50" r="36" fill="none" stroke="#FFC9A8" stroke-width="18"
+                                        stroke-dasharray="41.7 226.2" stroke-dashoffset="-184.5"></circle>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span
+                                        class="font-headline text-headline-md text-on-background tabular-nums">38</span>
+                                    <span class="font-body text-body-sm text-on-surface-muted">Total</span>
+                                </div>
+                            </div>
+                            <ul class="flex-1 w-full flex flex-col gap-2.5">
+                                <li class="flex items-center justify-between text-body-sm">
+                                    <span class="flex items-center gap-2"><span
+                                            class="w-3 h-3 rounded-sm bg-accent"></span>Bugs</span>
+                                    <span class="font-code text-code-sm tabular-nums">14 (37%)</span>
+                                </li>
+                                <li class="flex items-center justify-between text-body-sm">
+                                    <span class="flex items-center gap-2"><span
+                                            class="w-3 h-3 rounded-sm bg-primary"></span>Code Smells</span>
+                                    <span class="font-code text-code-sm tabular-nums">12 (32%)</span>
+                                </li>
+                                <li class="flex items-center justify-between text-body-sm">
+                                    <span class="flex items-center gap-2"><span
+                                            class="w-3 h-3 rounded-sm bg-on-background"></span>Vulnerabilities</span>
+                                    <span class="font-code text-code-sm tabular-nums">5 (13%)</span>
+                                </li>
+                                <li class="flex items-center justify-between text-body-sm">
+                                    <span class="flex items-center gap-2"><span
+                                            class="w-3 h-3 rounded-sm bg-surface"></span>Performance Issues</span>
+                                    <span class="font-code text-code-sm tabular-nums">7 (18%)</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- C. Recent Repository Activity & D. Recent Analysis -->
+                <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                    <!-- C. Recent Repository Activity -->
+                    <article
+                        class="xl:col-span-7 bg-surface-card border border-outline-subtle rounded-md p-6 flex flex-col gap-4">
+                        <header class="flex items-center justify-between">
+                            <div>
+                                <h3 data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-on-surface-card">Recent Repository Activity
+                                </h3>
+                                <p data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-on-surface-muted">Latest commits synced from
+                                    GitHub webhooks</p>
+                            </div>
+                            <a href="../repositories/MyRepositories.html"
+                                class="font-label text-label-md text-on-accent-soft hover:underline">View all</a>
+                        </header>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-outline-subtle text-on-surface-muted">
+                                        <th class="py-2.5 pr-3 font-label text-label-md">Repository</th>
+                                        <th class="py-2.5 px-3 font-label text-label-md">Latest Commit</th>
+                                        <th class="py-2.5 px-3 font-label text-label-md">Branch</th>
+                                        <th class="py-2.5 px-3 font-label text-label-md">Updated</th>
+                                        <th class="py-2.5 pl-3 font-label text-label-md">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-outline-subtle text-body-sm">
+                                    <tr class="hover:bg-surface-muted/50">
+                                        <td class="py-3 pr-3 font-code text-code-sm text-on-background">devflow-core-api
+                                        </td>
+                                        <td class="py-3 px-3 text-on-surface-muted">fix(auth): rotate JWT signing key
+                                        </td>
+                                        <td class="py-3 px-3 font-code text-code-sm">main</td>
+                                        <td class="py-3 px-3 text-on-surface-muted tabular-nums">12m ago</td>
+                                        <td class="py-3 pl-3"><span
+                                                class="px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">Passed</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-surface-muted/50">
+                                        <td class="py-3 pr-3 font-code text-code-sm text-on-background">billing-service
+                                        </td>
+                                        <td class="py-3 px-3 text-on-surface-muted">feat: add Stripe webhook retry</td>
+                                        <td class="py-3 px-3 font-code text-code-sm">feat/retries</td>
+                                        <td class="py-3 px-3 text-on-surface-muted tabular-nums">48m ago</td>
+                                        <td class="py-3 pl-3"><span
+                                                class="px-2 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm">2
+                                                Alerts</span></td>
+                                    </tr>
+                                    <tr class="hover:bg-surface-muted/50">
+                                        <td class="py-3 pr-3 font-code text-code-sm text-on-background">react-ui-kit
+                                        </td>
+                                        <td class="py-3 px-3 text-on-surface-muted">chore: upgrade Tailwind tokens</td>
+                                        <td class="py-3 px-3 font-code text-code-sm">design-v2</td>
+                                        <td class="py-3 px-3 text-on-surface-muted tabular-nums">2h ago</td>
+                                        <td class="py-3 pl-3"><span
+                                                class="px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">Passed</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-surface-muted/50">
+                                        <td class="py-3 pr-3 font-code text-code-sm text-on-background">ml-ast-parser
+                                        </td>
+                                        <td class="py-3 px-3 text-on-surface-muted">perf: cache Python AST trees</td>
+                                        <td class="py-3 px-3 font-code text-code-sm">main</td>
+                                        <td class="py-3 px-3 text-on-surface-muted tabular-nums">5h ago</td>
+                                        <td class="py-3 pl-3"><span
+                                                class="px-2 py-0.5 rounded-full bg-surface text-on-surface font-label text-label-sm">Scanning</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <!-- D. Recent Analysis -->
+                    <article
+                        class="xl:col-span-5 bg-surface-card border border-outline-subtle rounded-md p-6 flex flex-col gap-4">
+                        <header class="flex items-center justify-between">
+                            <div>
+                                <h3 data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-on-surface-card">Recent Analysis</h3>
+                                <p data-design-text-token="body-sm"
+                                    class="font-body text-body-sm text-on-surface-muted">Latest AI static analysis
+                                    reports</p>
+                            </div>
+                            <a href="../code-analyzer/CodeAnalyzer.html"
+                                class="font-label text-label-md text-on-accent-soft hover:underline">Run new</a>
+                        </header>
+                        <div class="flex flex-col divide-y divide-outline-subtle">
+                            <div class="py-3 flex items-center justify-between gap-3">
+                                <div>
+                                    <div class="font-code text-code-sm text-on-background">devflow-core-api</div>
+                                    <div class="font-body text-body-sm text-on-surface-muted">Dec 02, 2026 · 4 issues
+                                        found</div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="font-code text-code-sm px-2 py-0.5 rounded bg-success-soft text-on-success-soft tabular-nums">92/100</span>
+                                    <a href="../code-analyzer/CodeAnalyzer.html"
+                                        class="px-3 py-1.5 rounded bg-surface-muted hover:bg-surface font-label text-label-sm text-on-background transition-colors duration-state-change">View
+                                        report</a>
+                                </div>
+                            </div>
+                            <div class="py-3 flex items-center justify-between gap-3">
+                                <div>
+                                    <div class="font-code text-code-sm text-on-background">billing-service</div>
+                                    <div class="font-body text-body-sm text-on-surface-muted">Dec 02, 2026 · 11 issues
+                                        found</div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="font-code text-code-sm px-2 py-0.5 rounded bg-accent-soft text-on-accent-soft tabular-nums">74/100</span>
+                                    <a href="../code-analyzer/CodeAnalyzer.html"
+                                        class="px-3 py-1.5 rounded bg-surface-muted hover:bg-surface font-label text-label-sm text-on-background transition-colors duration-state-change">View
+                                        report</a>
+                                </div>
+                            </div>
+                            <div class="py-3 flex items-center justify-between gap-3">
+                                <div>
+                                    <div class="font-code text-code-sm text-on-background">react-ui-kit</div>
+                                    <div class="font-body text-body-sm text-on-surface-muted">Dec 01, 2026 · 2 issues
+                                        found</div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="font-code text-code-sm px-2 py-0.5 rounded bg-success-soft text-on-success-soft tabular-nums">95/100</span>
+                                    <a href="../code-analyzer/CodeAnalyzer.html"
+                                        class="px-3 py-1.5 rounded bg-surface-muted hover:bg-surface font-label text-label-sm text-on-background transition-colors duration-state-change">View
+                                        report</a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- E. Quick Actions -->
+                <section class="flex flex-col gap-3">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-background">Quick
+                        Actions</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <a href="../repositories/MyRepositories.html"
+                            class="bg-surface-card border border-outline-subtle rounded-md p-4 hover:bg-surface-muted transition-colors duration-state-change flex items-center gap-3">
+                            <span
+                                class="w-10 h-10 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_link</span>
+                            </span>
+                            <div>
+                                <div class="font-label text-label-lg text-on-background">Connect Repository</div>
+                                <div class="font-body text-body-sm text-on-surface-muted">Sync a GitHub repo</div>
+                            </div>
+                        </a>
+                        <a href="../code-analyzer/CodeAnalyzer.html"
+                            class="bg-surface-card border border-outline-subtle rounded-md p-4 hover:bg-surface-muted transition-colors duration-state-change flex items-center gap-3">
+                            <span
+                                class="w-10 h-10 rounded bg-surface text-on-surface inline-flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-[20px]"
+                                    aria-hidden="true">troubleshoot</span>
+                            </span>
+                            <div>
+                                <div class="font-label text-label-lg text-on-background">Analyze Code</div>
+                                <div class="font-body text-body-sm text-on-surface-muted">Run AI static audit</div>
+                            </div>
+                        </a>
+                        <a href="../ai-assistant/AIAssistant.html"
+                            class="bg-surface-card border border-outline-subtle rounded-md p-4 hover:bg-surface-muted transition-colors duration-state-change flex items-center gap-3">
+                            <span
+                                class="w-10 h-10 rounded bg-surface text-on-surface inline-flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+                            </span>
+                            <div>
+                                <div class="font-label text-label-lg text-on-background">Open AI Assistant</div>
+                                <div class="font-body text-body-sm text-on-surface-muted">Chat with your codebase</div>
+                            </div>
+                        </a>
+                        <a href="../documentation/DocumentationStudio.html"
+                            class="bg-surface-card border border-outline-subtle rounded-md p-4 hover:bg-surface-muted transition-colors duration-state-change flex items-center gap-3">
+                            <span
+                                class="w-10 h-10 rounded bg-surface text-on-surface inline-flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-[20px]"
+                                    aria-hidden="true">description</span>
+                            </span>
+                            <div>
+                                <div class="font-label text-label-lg text-on-background">Generate Documentation</div>
+                                <div class="font-body text-body-sm text-on-surface-muted">Create README &amp; API docs
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sb = document.getElementById('sidebar');
+            const labels = sb.querySelectorAll('[data-sidebar-label]');
+            const collapsed = sb.classList.toggle('w-[72px]');
+            sb.classList.toggle('w-60', !collapsed);
+            labels.forEach(el => el.classList.toggle('hidden', collapsed));
+        }
+        function toggleDropdown(id) {
+            ['notif-menu', 'help-menu', 'profile-menu'].forEach(m => {
+                const el = document.getElementById(m);
+                if (el) {
+                    if (m === id) el.classList.toggle('hidden');
+                    else el.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+
+
+</body>
+
+</html>

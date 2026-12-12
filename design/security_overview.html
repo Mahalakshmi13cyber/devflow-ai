@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Overview — DevFlow AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'background': '#FFF4EC',
+                        'on-background': '#3B1F14',
+                        'surface': '#FFC9A8',
+                        'on-surface': '#3B1F14',
+                        'surface-card': '#FFFBFF',
+                        'on-surface-card': '#3B1F14',
+                        'surface-muted': '#FFEDE6',
+                        'on-surface-muted': '#603F32',
+                        'surface-peach-soft': '#FFDBCC',
+                        'on-surface-peach-soft': '#3B1F14',
+                        'primary': '#FF8A51',
+                        'on-primary': '#3B1F14',
+                        'primary-hover': '#E0723B',
+                        'primary-soft': '#FFEDE6',
+                        'on-primary-soft': '#571E00',
+                        'accent': '#E84A27',
+                        'on-accent': '#1A1A1A',
+                        'accent-soft': '#FFEDE9',
+                        'on-accent-soft': '#8B1900',
+                        'outline': '#CFA191',
+                        'outline-subtle': '#ECBCAB',
+                        'code-bg': '#2E150A',
+                        'on-code-bg': '#FFEDE6',
+                        'success': '#2E6B40',
+                        'on-success': '#FFFFFF',
+                        'success-soft': '#E7F5EC',
+                        'on-success-soft': '#1B4327',
+                        'warning': '#9F420B',
+                        'on-warning': '#FFFFFF',
+                        'warning-soft': '#FFDBCC',
+                        'on-warning-soft': '#571E00',
+                        'error': '#BA1A1A',
+                        'on-error': '#FFFFFF',
+                        'error-soft': '#FFDAD6',
+                        'on-error-soft': '#410002',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '32px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Alata"', 'sans-serif'],
+                        'headline': ['"Alata"', 'sans-serif'],
+                        'title': ['"Instrument Sans"', 'sans-serif'],
+                        'body': ['"Instrument Sans"', 'sans-serif'],
+                        'label': ['"Instrument Sans"', 'sans-serif'],
+                        'code': ['"Source Code Pro"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+                        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+                        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '400' }],
+                        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+                        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+                        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'code-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '250ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body antialiased">
+    <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <!-- Persistent Left Sidebar -->
+        <aside id="sidebar"
+            class="min-h-[1024px] w-60 bg-surface-muted border-r border-outline-subtle flex flex-col justify-between shrink-0 transition-all duration-state-change"
+            data-stitch-vh="min-h-[1024px]===min-h-screen">
+            <div class="flex flex-col gap-6 p-4">
+                <div class="flex items-center justify-between gap-2 px-1">
+                    <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5 text-on-background min-w-0">
+                        <span
+                            class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+                        </span>
+                        <span data-sidebar-label class="font-headline text-title-lg truncate">DevFlow AI</span>
+                    </a>
+                    <button type="button" onclick="toggleSidebar()" aria-label="Collapse sidebar"
+                        class="w-7 h-7 rounded hover:bg-surface inline-flex items-center justify-center text-on-surface-muted cursor-pointer shrink-0">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+                    </button>
+                </div>
+                <nav aria-label="Primary" class="flex flex-col gap-1">
+                    <a href="../dashboard/Dashboard.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">dashboard</span>
+                        <span data-sidebar-label>Dashboard</span>
+                    </a>
+                    <a href="../repositories/MyRepositories.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">folder_code</span>
+                        <span data-sidebar-label>Repositories</span>
+                    </a>
+                    <a href="../code-analyzer/CodeAnalyzer.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">troubleshoot</span>
+                        <span data-sidebar-label>Code Analyzer</span>
+                    </a>
+                    <a href="../security-center/SecurityOverview.html" aria-current="page"
+                        class="flex items-center gap-3 px-3 py-2 rounded bg-surface text-on-surface font-label text-label-md">
+                        <span class="material-symbols-outlined text-[19px] text-accent shrink-0"
+                            aria-hidden="true">shield_lock</span>
+                        <span data-sidebar-label>Security Center</span>
+                    </a>
+                    <a href="../ai-assistant/AIAssistant.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">smart_toy</span>
+                        <span data-sidebar-label>AI Assistant</span>
+                    </a>
+                    <a href="../documentation/DocumentationStudio.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">description</span>
+                        <span data-sidebar-label>Documentation</span>
+                    </a>
+                    <a href="../devops-center/DevOpsCenter.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0"
+                            aria-hidden="true">deployed_code</span>
+                        <span data-sidebar-label>DevOps Center</span>
+                    </a>
+                    <a href="../settings/Settings.html"
+                        class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-peach-soft hover:text-on-background font-label text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[19px] shrink-0" aria-hidden="true">settings</span>
+                        <span data-sidebar-label>Settings</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="p-4 border-t border-outline-subtle">
+                <a href="../settings/Settings.html"
+                    class="flex items-center gap-3 p-2 rounded hover:bg-surface-peach-soft transition-colors duration-state-change">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT-N_bGcg937KbwbxGFWZ5nko1YfthiiR8w9rP2__FxDJioVxE_Xn3iqOssl6v74ZDeXX0G6MLb_pdcQl_kNJAq2NNDRv7pPTzABn8A3hKVwQq4A85ymR5cQ-XhuIE40CSZ2s5ap16NBqEo1jbv9Ch2h7crbK2Y_Dm37gNSHA4mgxkMSdx96IiS5oQMn81ZA4-mneIm-zy6-HaBTEeaIwXjcUWzy-4ncaLaA-V5RsprDuCC8PuwYkeTFFh"
+                        alt="Arjun Mehta"
+                        class="w-8 h-8 rounded-full object-cover border border-outline-subtle shrink-0">
+                    <div data-sidebar-label class="min-w-0">
+                        <div class="font-label text-label-md text-on-background truncate">Arjun Mehta</div>
+                        <div class="font-body text-body-sm text-on-surface-muted truncate">arjun@devflow.ai</div>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="flex-1 min-w-0 flex flex-col">
+            <header
+                class="h-16 sticky top-0 z-30 bg-background border-b border-outline-subtle px-6 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="font-body text-body-sm text-on-surface-muted">DevFlow AI</span>
+                    <span class="text-outline">/</span>
+                    <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-background truncate">
+                        Security Overview</h1>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="../settings/Settings.html"
+                        class="flex items-center gap-2 pl-1 pr-2 py-1 rounded bg-surface-card border border-outline-subtle hover:bg-surface-muted">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT-N_bGcg937KbwbxGFWZ5nko1YfthiiR8w9rP2__FxDJioVxE_Xn3iqOssl6v74ZDeXX0G6MLb_pdcQl_kNJAq2NNDRv7pPTzABn8A3hKVwQq4A85ymR5cQ-XhuIE40CSZ2s5ap16NBqEo1jbv9Ch2h7crbK2Y_Dm37gNSHA4mgxkMSdx96IiS5oQMn81ZA4-mneIm-zy6-HaBTEeaIwXjcUWzy-4ncaLaA-V5RsprDuCC8PuwYkeTFFh"
+                            alt="Profile" class="w-7 h-7 rounded-full object-cover">
+                    </a>
+                </div>
+            </header>
+
+            <main class="flex-1 p-6 lg:p-8 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+                <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 data-design-text-token="headline-lg"
+                            class="font-headline text-headline-lg text-on-background">Security Overview</h2>
+                        <p class="font-body text-body-md text-on-surface-muted">Continuous SAST, secret detection, and
+                            dependency vulnerability monitoring.</p>
+                    </div>
+                    <button id="scan-repo-btn" type="button" onclick="triggerSecurityScan()"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer self-start">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">security</span>
+                        <span>Scan Repository</span>
+                    </button>
+                </section>
+
+                <!-- 4 Severity Cards -->
+                <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <article class="bg-surface-card border border-outline-subtle rounded-md p-5 flex flex-col gap-2">
+                        <span class="font-label text-label-md text-on-accent-soft">Critical Vulnerabilities</span>
+                        <div class="font-headline text-display-lg text-on-accent-soft tabular-nums">2</div>
+                        <span class="font-body text-body-sm text-on-surface-muted">Immediate remediation required</span>
+                    </article>
+                    <article class="bg-surface-card border border-outline-subtle rounded-md p-5 flex flex-col gap-2">
+                        <span class="font-label text-label-md text-on-warning-soft">High Severity</span>
+                        <div class="font-headline text-display-lg text-on-background tabular-nums">3</div>
+                        <span class="font-body text-body-sm text-on-surface-muted">2 in billing-service</span>
+                    </article>
+                    <article class="bg-surface border border-outline-subtle rounded-md p-5 flex flex-col gap-2">
+                        <span class="font-label text-label-md text-on-surface">Medium Severity</span>
+                        <div class="font-headline text-display-lg text-on-surface tabular-nums">7</div>
+                        <span class="font-body text-body-sm text-on-surface-muted">Outdated transitive packages</span>
+                    </article>
+                    <article class="bg-surface-card border border-outline-subtle rounded-md p-5 flex flex-col gap-2">
+                        <span class="font-label text-label-md text-on-surface-muted">Low Severity</span>
+                        <div class="font-headline text-display-lg text-on-background tabular-nums">11</div>
+                        <span class="font-body text-body-sm text-on-surface-muted">Informational &amp; header
+                            hints</span>
+                    </article>
+                </section>
+
+                <!-- Distribution Chart & Scan History / Repo Security Status -->
+                <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <article
+                        class="lg:col-span-6 bg-surface-card border border-outline-subtle rounded-md p-6 flex flex-col gap-4">
+                        <h3 class="font-title text-title-lg text-on-surface-card">Vulnerability Distribution</h3>
+                        <div class="flex flex-col gap-3">
+                            <div>
+                                <div class="flex justify-between text-body-sm mb-1"><span>Critical (2)</span><span
+                                        class="font-code text-code-sm tabular-nums">9%</span></div>
+                                <div class="h-3 rounded-full bg-surface-muted overflow-hidden">
+                                    <div class="h-full bg-accent rounded-full" style="width: 18%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-body-sm mb-1"><span>High (3)</span><span
+                                        class="font-code text-code-sm tabular-nums">13%</span></div>
+                                <div class="h-3 rounded-full bg-surface-muted overflow-hidden">
+                                    <div class="h-full bg-primary rounded-full" style="width: 26%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-body-sm mb-1"><span>Medium (7)</span><span
+                                        class="font-code text-code-sm tabular-nums">30%</span></div>
+                                <div class="h-3 rounded-full bg-surface-muted overflow-hidden">
+                                    <div class="h-full bg-surface rounded-full" style="width: 48%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-body-sm mb-1"><span>Low (11)</span><span
+                                        class="font-code text-code-sm tabular-nums">48%</span></div>
+                                <div class="h-3 rounded-full bg-surface-muted overflow-hidden">
+                                    <div class="h-full bg-on-surface-muted rounded-full" style="width: 68%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article
+                        class="lg:col-span-6 bg-surface-card border border-outline-subtle rounded-md p-6 flex flex-col gap-4">
+                        <h3 class="font-title text-title-lg text-on-surface-card">Scan History &amp; Repository Status
+                        </h3>
+                        <div class="divide-y divide-outline-subtle text-body-sm">
+                            <div class="py-2.5 flex items-center justify-between">
+                                <div><span class="font-code text-code-sm">billing-service</span> · <span
+                                        class="text-on-surface-muted">Dec 02, 09:15</span></div>
+                                <span
+                                    class="px-2.5 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm">Action
+                                    Needed</span>
+                            </div>
+                            <div class="py-2.5 flex items-center justify-between">
+                                <div><span class="font-code text-code-sm">devflow-core-api</span> · <span
+                                        class="text-on-surface-muted">Dec 02, 08:40</span></div>
+                                <span
+                                    class="px-2.5 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">Protected</span>
+                            </div>
+                            <div class="py-2.5 flex items-center justify-between">
+                                <div><span class="font-code text-code-sm">react-ui-kit</span> · <span
+                                        class="text-on-surface-muted">Dec 01, 21:10</span></div>
+                                <span
+                                    class="px-2.5 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">Protected</span>
+                            </div>
+                            <div class="py-2.5 flex items-center justify-between">
+                                <div><span class="font-code text-code-sm">ml-ast-parser</span> · <span
+                                        class="text-on-surface-muted">Dec 01, 16:05</span></div>
+                                <span
+                                    class="px-2.5 py-0.5 rounded-full bg-warning-soft text-on-warning-soft font-label text-label-sm">1
+                                    Warning</span>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Vulnerability Table + Detail Panel -->
+                <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                    <article
+                        class="xl:col-span-8 bg-surface-card border border-outline-subtle rounded-md overflow-hidden">
+                        <header class="px-5 py-4 border-b border-outline-subtle flex items-center justify-between">
+                            <h3 class="font-title text-title-lg text-on-surface-card">Active Vulnerabilities</h3>
+                            <span id="scan-status-text" class="font-body text-body-sm text-on-surface-muted">Last full
+                                scan: 18m ago</span>
+                        </header>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-surface-muted border-b border-outline-subtle text-on-surface-muted">
+                                        <th class="px-4 py-3 font-label text-label-md">Vulnerability</th>
+                                        <th class="px-4 py-3 font-label text-label-md">Repository</th>
+                                        <th class="px-4 py-3 font-label text-label-md">Location</th>
+                                        <th class="px-4 py-3 font-label text-label-md">Severity</th>
+                                        <th class="px-4 py-3 font-label text-label-md">Status</th>
+                                        <th class="px-4 py-3 font-label text-label-md">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-outline-subtle text-body-sm">
+                                    <tr class="hover:bg-surface-muted/50">
+                                        <td class="px-4 py-3 font-medium">Hardcoded API keys</td>
+                                        <td class="px-4 py-3 font-code text-code-sm">billing-service</td>
+                                        <td class="px-4 py-3 font-code text-code-sm">config/stripe.py:14</td>
+                                        <td class="px-4 py-3"><span
+                                                class="px-2 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm">Critical</span>
+                                        </td>
+                                        <td class="px-4 py-3">Open</td>
+                                        <td class="px-4 py-3"><button type="button" onclick="inspectVuln(0)"
+                                                class="font-label text-label-sm text-on-accent-soft hover:underline cursor-pointer whitespace-nowrap">View
+                                                details</button></td>
+                                    </tr>
+                                    <tr class="hover:bg-surface-muted/50">
+                                        <td class="px-4 py-3 font-medium">SQL injection risk</td>
+                                        <td class="px-4 py-3 font-code text-code-sm">devflow-core-api</td>
+                                        <td class="px-4 py-3 font-code text-code-sm">controllers/auth.js:6</td>
+                                        <td class="px-4 py-3"><span
+                                                class="px-2 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm">Critical</span>
+                                        </td>
+                                        <td class="px-4 py-3">Open</td>
+                                        <td class="px-4 py-3"><button type="button" onclick="inspectVuln(1)"
+                                                class="font-label text-label-sm text-on-accent-soft hover:underline cursor-pointer whitespace-nowrap">View
+                                                details</button></td>
+                                    </tr>
+                                    <tr class="hover:bg-surface-muted/50">
+                                        <td class="px-4 py-3 font-medium">Insecure dependencies</td>
+                                        <td class="px-4 py-3 font-code text-code-sm">billing-service</td>
+                                        <td class="px-4 py-3 font-code text-code-sm">requirements.txt:22</td>
+                                        <td class="px-4 py-3"><span
+                                                class="px-2 py-0.5 rounded-full bg-warning-soft text-on-warning-soft font-label text-label-sm">High</span>
+                                        </td>
+                                        <td class="px-4 py-3">In Review</td>
+                                        <td class="px-4 py-3"><button type="button" onclick="inspectVuln(2)"
+                                                class="font-label text-label-sm text-on-accent-soft hover:underline cursor-pointer whitespace-nowrap">View
+                                                details</button></td>
+                                    </tr>
+                                    <tr class="hover:bg-surface-muted/50">
+                                        <td class="px-4 py-3 font-medium">Cross-site scripting</td>
+                                        <td class="px-4 py-3 font-code text-code-sm">react-ui-kit</td>
+                                        <td class="px-4 py-3 font-code text-code-sm">src/Markdown.jsx:48</td>
+                                        <td class="px-4 py-3"><span
+                                                class="px-2 py-0.5 rounded-full bg-warning-soft text-on-warning-soft font-label text-label-sm">High</span>
+                                        </td>
+                                        <td class="px-4 py-3">Open</td>
+                                        <td class="px-4 py-3"><button type="button" onclick="inspectVuln(3)"
+                                                class="font-label text-label-sm text-on-accent-soft hover:underline cursor-pointer whitespace-nowrap">View
+                                                details</button></td>
+                                    </tr>
+                                    <tr class="hover:bg-surface-muted/50">
+                                        <td class="px-4 py-3 font-medium">Unsafe input validation</td>
+                                        <td class="px-4 py-3 font-code text-code-sm">ml-ast-parser</td>
+                                        <td class="px-4 py-3 font-code text-code-sm">parser/upload.go:89</td>
+                                        <td class="px-4 py-3"><span
+                                                class="px-2 py-0.5 rounded-full bg-surface text-on-surface font-label text-label-sm">Medium</span>
+                                        </td>
+                                        <td class="px-4 py-3">Patched</td>
+                                        <td class="px-4 py-3"><button type="button" onclick="inspectVuln(4)"
+                                                class="font-label text-label-sm text-on-accent-soft hover:underline cursor-pointer whitespace-nowrap">View
+                                                details</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <!-- Detailed Vulnerability Info Panel -->
+                    <aside
+                        class="xl:col-span-4 bg-surface-card border border-outline-subtle rounded-md p-6 flex flex-col gap-4">
+                        <div class="flex items-center justify-between">
+                            <span id="vuln-sev"
+                                class="px-2.5 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm">Critical</span>
+                            <span id="vuln-date" class="font-body text-body-sm text-on-surface-muted">Detected Dec 02,
+                                2026</span>
+                        </div>
+                        <h3 id="vuln-title" class="font-headline text-headline-md text-on-background">Hardcoded API keys
+                        </h3>
+                        <div id="vuln-loc"
+                            class="font-code text-code-sm text-on-surface-muted bg-surface-muted px-3 py-2 rounded">
+                            billing-service → config/stripe.py:14</div>
+                        <p id="vuln-desc" class="font-body text-body-sm text-on-surface-muted">A live Stripe secret key
+                            literal was detected in source control. Move secrets to environment variables and rotate the
+                            exposed credential immediately.</p>
+                        <div class="p-3.5 rounded bg-code-bg text-on-code-bg font-code text-code-sm">
+                            <div class="text-primary mb-1">Recommended Fix:</div>
+                            <div id="vuln-fix">STRIPE_KEY = os.environ[&#34;STRIPE_SECRET_KEY&#34;]</div>
+                        </div>
+                    </aside>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const vulns = [
+            { sev: 'Critical', title: 'Hardcoded API keys', loc: 'billing-service → config/stripe.py:14', date: 'Detected Dec 02, 2026', desc: 'A live Stripe secret key literal was detected in source control. Move secrets to environment variables and rotate the exposed credential immediately.', fix: 'STRIPE_KEY = os.environ["STRIPE_SECRET_KEY"]' },
+            { sev: 'Critical', title: 'SQL injection risk', loc: 'devflow-core-api → controllers/auth.js:6', date: 'Detected Dec 02, 2026', desc: 'User-controlled Authorization header is concatenated directly into a raw SQL query string without parameterization.', fix: 'db.query("SELECT id FROM users WHERE token = $1", [token])' },
+            { sev: 'High', title: 'Insecure dependencies', loc: 'billing-service → requirements.txt:22', date: 'Detected Dec 01, 2026', desc: 'urllib3 < 2.0.7 contains a known cookie-leakage vulnerability on cross-origin redirects (CVE-2023-45803).', fix: 'Upgrade urllib3>=2.2.2 in requirements.txt' },
+            { sev: 'High', title: 'Cross-site scripting', loc: 'react-ui-kit → src/Markdown.jsx:48', date: 'Detected Dec 01, 2026', desc: 'Unescaped HTML passed to dangerouslySetInnerHTML without DOMPurify sanitization.', fix: 'dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }}' },
+            { sev: 'Medium', title: 'Unsafe input validation', loc: 'ml-ast-parser → parser/upload.go:89', date: 'Detected Nov 30, 2026', desc: 'Archive extraction path lacks traversal guard against ../ entries.', fix: 'Validate filepath.Clean(target) has prefix baseDir' }
+        ];
+        function inspectVuln(i) {
+            const v = vulns[i];
+            document.getElementById('vuln-sev').textContent = v.sev;
+            document.getElementById('vuln-title').textContent = v.title;
+            document.getElementById('vuln-loc').textContent = v.loc;
+            document.getElementById('vuln-date').textContent = v.date;
+            document.getElementById('vuln-desc').textContent = v.desc;
+            document.getElementById('vuln-fix').textContent = v.fix;
+        }
+        function triggerSecurityScan() {
+            const btn = document.getElementById('scan-repo-btn');
+            btn.disabled = true;
+            btn.querySelector('span:last-child').textContent = 'Scanning...';
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.querySelector('span:last-child').textContent = 'Scan Repository';
+                document.getElementById('scan-status-text').textContent = 'Last full scan: Just now';
+            }, 700);
+        }
+        function toggleSidebar() {
+            const sb = document.getElementById('sidebar');
+            const collapsed = sb.classList.toggle('w-[72px]');
+            sb.classList.toggle('w-60', !collapsed);
+            sb.querySelectorAll('[data-sidebar-label]').forEach(el => el.classList.toggle('hidden', collapsed));
+        }
+    </script>
+
+
+</body>
+
+</html>
