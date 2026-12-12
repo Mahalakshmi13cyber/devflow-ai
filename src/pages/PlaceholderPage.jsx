@@ -1,11 +1,18 @@
 import { useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Layers, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Layers } from 'lucide-react';
+import { Card } from '../components/common';
 
 /**
- * Temporary Phase 0 placeholder view for each page route until its build phase.
+ * Temporary placeholder view for each route until its dedicated build phase.
  */
-export default function PlaceholderPage({ title, description, phase, routes }) {
+export default function PlaceholderPage({
+  title,
+  description,
+  phase,
+  routes,
+  outsideShell = false,
+}) {
   const location = useLocation();
 
   useEffect(() => {
@@ -13,18 +20,24 @@ export default function PlaceholderPage({ title, description, phase, routes }) {
   }, [title]);
 
   return (
-    <div className="min-h-screen bg-background text-text p-4 sm:p-8">
-      <div className="max-w-4xl mx-auto flex flex-col gap-6">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-text/15 pb-4">
+    <div
+      className={
+        outsideShell
+          ? 'min-h-screen bg-[var(--df-bg)] text-[var(--df-text)] p-4 sm:p-8'
+          : 'w-full'
+      }
+    >
+      <div className={outsideShell ? 'max-w-4xl mx-auto flex flex-col gap-6' : 'flex flex-col gap-6'}>
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--df-border-subtle)] pb-4">
           <div className="flex items-center gap-2.5">
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-primary text-text shadow-soft">
               <Layers className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-text/70">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--df-text-muted)]">
                 DevFlow AI · <span className="font-mono">{location.pathname}</span>
               </p>
-              <h1 className="text-xl sm:text-2xl font-bold text-text">{title}</h1>
+              <h2 className="text-xl sm:text-2xl font-bold text-[var(--df-text)]">{title}</h2>
             </div>
           </div>
 
@@ -34,16 +47,17 @@ export default function PlaceholderPage({ title, description, phase, routes }) {
           </span>
         </header>
 
-        <main className="rounded-lg bg-surface/35 border border-text/15 p-6 shadow-card flex flex-col gap-4">
-          <p className="text-sm sm:text-base text-text/85">{description}</p>
-          <p className="text-xs text-text/70">
-            Temporary route scaffold. Replace with the full page implementation in {phase}.
-          </p>
+        <Card
+          title={title}
+          subtitle={`Temporary route scaffold. Replace with the full page implementation in ${phase}.`}
+          demoLabel
+        >
+          <p className="text-sm sm:text-base text-[var(--df-text-muted)]">{description}</p>
 
-          <nav aria-label="Temporary Phase 0 route directory" className="pt-2">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-text/70 mb-3">
+          <nav aria-label="Registered routes" className="pt-2">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--df-text-muted)] mb-3">
               All Registered Routes
-            </h2>
+            </h3>
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
               {routes.map((route) => {
                 const targetPath = route.linkPath || route.path;
@@ -57,7 +71,7 @@ export default function PlaceholderPage({ title, description, phase, routes }) {
                           'flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm font-medium transition-colors',
                           isActive
                             ? 'bg-primary/30 border-accent text-text font-semibold shadow-soft'
-                            : 'bg-background/80 border-text/15 text-text hover:bg-primary/20',
+                            : 'bg-[var(--df-bg)] border-[var(--df-border)] text-[var(--df-text)] hover:bg-primary/20',
                         ].join(' ')
                       }
                     >
@@ -82,7 +96,7 @@ export default function PlaceholderPage({ title, description, phase, routes }) {
               })}
             </ul>
           </nav>
-        </main>
+        </Card>
       </div>
     </div>
   );

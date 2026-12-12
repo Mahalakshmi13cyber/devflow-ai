@@ -1,7 +1,9 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
+import { DashboardLayout } from './components/layout';
+import NotFound from './pages/NotFound';
 import PlaceholderPage from './pages/PlaceholderPage';
 
-export const APP_ROUTES = [
+export const AUTH_ROUTES = [
   {
     path: '/login',
     title: 'Login',
@@ -14,6 +16,9 @@ export const APP_ROUTES = [
     phase: 'Phase 3',
     description: 'Account creation screen with client-side validation.',
   },
+];
+
+export const SHELL_ROUTES = [
   {
     path: '/',
     title: 'Dashboard',
@@ -28,7 +33,7 @@ export const APP_ROUTES = [
   },
   {
     path: '/repositories/:id',
-    linkPath: '/repositories/demo-repo',
+    linkPath: '/repositories/devflow-core-api',
     title: 'Repository Details',
     phase: 'Phase 5',
     description: 'Repository overview, file tree, commits, branches, contributors, and scan history.',
@@ -71,13 +76,15 @@ export const APP_ROUTES = [
   },
 ];
 
+export const APP_ROUTES = [...AUTH_ROUTES, ...SHELL_ROUTES];
+
 /**
- * Root router mounting temporary Phase 0 placeholder routes for every DevFlow AI page.
+ * Root router: auth routes stay outside DashboardLayout; workspace routes render inside Outlet.
  */
 export default function App() {
   return (
     <Routes>
-      {APP_ROUTES.map((route) => (
+      {AUTH_ROUTES.map((route) => (
         <Route
           key={route.path}
           path={route.path}
@@ -88,11 +95,31 @@ export default function App() {
               description={route.description}
               phase={route.phase}
               routes={APP_ROUTES}
+              outsideShell
             />
           }
         />
       ))}
-      <Route path="*" element={<Navigate to="/" replace />} />
+
+      <Route element={<DashboardLayout />}>
+        {SHELL_ROUTES.map((route) => (
+          <Route
+            key={route.path}
+            path={route.path}
+            element={
+              <PlaceholderPage
+                key={route.path}
+                title={route.title}
+                description={route.description}
+                phase={route.phase}
+                routes={APP_ROUTES}
+              />
+            }
+          />
+        ))}
+      </Route>
+
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

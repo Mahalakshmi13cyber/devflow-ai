@@ -55,3 +55,8 @@ This file records key product and technical decisions made across sessions so ev
 - **Date:** 2026-12-12
 - **Decision:** Consolidated all simulated datasets in `src/data/mockData.js` (reusing Stitch repository/user names while enforcing exact `AGENTS.md` counts: 12 repos, 38 issues, score 87, 5 security alerts), wrapped access behind async modules in `src/services/` with simulated delay, used `devflow:v1:` as the versioned LocalStorage prefix in `src/utils/storage.js`, and added `useAsync` in `src/hooks/useAsync.js`.
 - **Reason:** Keeps UI components decoupled from mock data, prevents schema drift in LocalStorage, and enforces `AGENTS.md` numerical and security-placeholder invariants via Vitest tests.
+
+## 11. Phase 2 application shell, dismissal hook, and polymorphic Button
+- **Date:** 2026-12-12
+- **Decision:** Built `DashboardLayout` (`Sidebar` + `Navbar` + `<Outlet />` + `<Toast />`), shared `useDismissible` hook for `Escape`/outside-click dismissal across all dropdowns, drawers, and modals, `StatusBadge` enforcing icon + text label on every status/severity, and `Button` supporting `as={Link}` so links never nest interactive `<button>` inside `<a>`. Kept `/login`, `/signup`, and `*` (`NotFound`) outside `DashboardLayout`.
+- **Reason:** Prevents duplicated Escape/click-outside listeners, avoids invalid nested interactive HTML elements, and ensures Login/Signup/404 render cleanly without workspace navigation chrome.
