@@ -1,10 +1,17 @@
-import { Link } from 'react-router-dom';
-import { Layers, ArrowRight } from 'lucide-react';
+import { useEffect } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { Layers, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 /**
  * Temporary Phase 0 placeholder view for each page route until its build phase.
  */
 export default function PlaceholderPage({ title, description, phase, routes }) {
+  const location = useLocation();
+
+  useEffect(() => {
+    document.title = `${title} — DevFlow AI`;
+  }, [title]);
+
   return (
     <div className="min-h-screen bg-background text-text p-4 sm:p-8">
       <div className="max-w-4xl mx-auto flex flex-col gap-6">
@@ -15,7 +22,7 @@ export default function PlaceholderPage({ title, description, phase, routes }) {
             </span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-text/70">
-                DevFlow AI
+                DevFlow AI · <span className="font-mono">{location.pathname}</span>
               </p>
               <h1 className="text-xl sm:text-2xl font-bold text-text">{title}</h1>
             </div>
@@ -23,7 +30,7 @@ export default function PlaceholderPage({ title, description, phase, routes }) {
 
           <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-text">
             <Layers className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-            <span>Phase 0 Placeholder · {phase}</span>
+            <span>Placeholder · {phase}</span>
           </span>
         </header>
 
@@ -38,17 +45,41 @@ export default function PlaceholderPage({ title, description, phase, routes }) {
               All Registered Routes
             </h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-              {routes.map((route) => (
-                <li key={route.path}>
-                  <Link
-                    to={route.linkPath || route.path}
-                    className="flex items-center justify-between rounded-md bg-background/80 border border-text/15 px-3 py-2 text-sm font-medium text-text hover:bg-primary/25 transition-colors"
-                  >
-                    <span>{route.title}</span>
-                    <ArrowRight className="h-4 w-4 text-accent shrink-0" aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
+              {routes.map((route) => {
+                const targetPath = route.linkPath || route.path;
+                return (
+                  <li key={route.path}>
+                    <NavLink
+                      to={targetPath}
+                      end={route.path === '/'}
+                      className={({ isActive }) =>
+                        [
+                          'flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm font-medium transition-colors',
+                          isActive
+                            ? 'bg-primary/30 border-accent text-text font-semibold shadow-soft'
+                            : 'bg-background/80 border-text/15 text-text hover:bg-primary/20',
+                        ].join(' ')
+                      }
+                    >
+                      {({ isActive }) => (
+                        <>
+                          <span className="truncate">{route.title}</span>
+                          <span className="inline-flex items-center gap-1 shrink-0 text-xs">
+                            <span className="rounded bg-surface/70 px-1.5 py-0.5 font-semibold text-text">
+                              {route.phase}
+                            </span>
+                            {isActive ? (
+                              <CheckCircle2 className="h-4 w-4 text-accent" aria-label="Current page" />
+                            ) : (
+                              <ArrowRight className="h-4 w-4 text-accent" aria-hidden="true" />
+                            )}
+                          </span>
+                        </>
+                      )}
+                    </NavLink>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
         </main>
