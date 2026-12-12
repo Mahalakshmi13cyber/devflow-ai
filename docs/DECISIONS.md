@@ -1,0 +1,42 @@
+# DevFlow AI — Architectural & Product Decisions
+
+This file records key product and technical decisions made across sessions so every agent and contributor stays aligned.
+
+## 1. All GitHub, AI, scans, and builds are simulated
+- **Date:** 2026-12-12
+- **Decision:** GitHub connections, AI responses, code scans, security scans, and DevOps pipeline builds are all simulated on the frontend. Display a small `Demo data` label and never claim that a real scan, build, or deployment happened.
+- **Reason:** DevFlow AI has no backend or live integrations in this phase (`AGENTS.md`, `docs/SPEC.md`). Being explicit with a `Demo data` label keeps the UI honest while still delivering a realistic SaaS experience.
+
+## 2. Service layer abstraction (`src/services/`)
+- **Date:** 2026-12-12
+- **Decision:** Pages never import mock data directly. All data access goes through async functions in `src/services/`.
+- **Reason:** Decoupling pages from `src/data/` lets a real REST/GraphQL/AI backend replace mock responses later without rewriting UI components.
+
+## 3. No secrets in LocalStorage or source code
+- **Date:** 2026-12-12
+- **Decision:** Never store passwords or auth tokens in `LocalStorage`, and never commit real secrets in code. Any fake secret used in security samples must be obviously fake (e.g., `DEMO_NOT_A_REAL_KEY`).
+- **Reason:** Prevents accidental credential exposure in browser storage or git history, and avoids false positives from secret-scanning tools on sample vulnerabilities.
+
+## 4. Consistent metrics across the entire application
+- **Date:** 2026-12-12
+- **Decision:** All summary figures must agree across every page and chart:
+  - 12 repositories
+  - 38 total issues (11 bugs, 17 code smells, 5 vulnerabilities, 5 performance)
+  - Code quality score: 87/100
+  - 5 open security alerts (1 critical, 2 high, 1 medium, 1 low)
+- **Reason:** Keeping numbers consistent across Dashboard, Repositories, Code Analyzer, and Security Center makes the app behave like a cohesive, trustworthy product.
+
+## 5. Dual themes built from the locked palette
+- **Date:** 2026-12-12
+- **Decision:** Support Warm Light (default) and Warm Dark themes built strictly from the locked brand palette (`#FFF4EC`, `#FFC9A8`, `#FF8A51`, `#E84A27`, `#3B1F14` plus tints and transparency), defined once as CSS tokens in `src/index.css`.
+- **Reason:** Fulfills the Appearance theme toggle in Settings while preserving brand identity, contrast rules (`#3B1F14` for body text/button labels), and accessibility.
+
+## 6. Safe Markdown preview without raw HTML
+- **Date:** 2026-12-12
+- **Decision:** Documentation Studio's Markdown preview (`react-markdown` + `remark-gfm`) must not render raw HTML.
+- **Reason:** Prevents XSS risks and broken layouts from raw HTML tags in generated or user-edited Markdown.
+
+## 7. Every button performs a visible action
+- **Date:** 2026-12-12
+- **Decision:** Every button and navigation link must produce visible feedback or navigate to a working view. No placeholder pages or dead links.
+- **Reason:** Ensures commercial SaaS polish and fulfills the quality requirement that all 9 pages and interactive controls work end to end.
