@@ -51,6 +51,9 @@ HOW YOU MUST WORK
 - Run npm run build before calling a phase done.
 - If something is ambiguous, ask.
 
+PHASE NUMBERS (only create a phase tag or commit label once that phase is complete)
+0 skeleton, 1 data, 2 layout, 3 login, 4 dashboard, 5 repositories, 6 analyzer, 7 security, 8 assistant, 9 documentation, 10 devops, 11 settings, 12 testing, 13 deployment.
+
 DESIGN REFERENCE
 - The folder design/ holds Stitch exports (HTML and screenshots) for each page. Treat them as visual reference only.
 - Rebuild each page as React components using the locked stack. Do NOT paste the Stitch HTML in as is, and do not copy its hardcoded colours.

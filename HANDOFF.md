@@ -13,6 +13,7 @@ Phase 2 complete (application shell, common UI components, `NotFound`). Ready fo
   - Common UI (`src/components/common/`): `Button`, `Card`, `Modal`, `SearchBar`, `StatusBadge`, `StatCard`, `Toast`, `Skeleton` (`SkeletonCard`, `SkeletonList`), `EmptyState`, `GitHubIcon`, and `index.js`.
   - Shell (`src/components/layout/`): `Sidebar` (8 routes, active/hover states, persisted collapse via `devflow:v1:sidebar_collapsed`, mobile drawer, bottom user profile), `Navbar` (breadcrumb/title, global search across pages + repos, notifications dropdown with mark-as-read, Help modal, profile dropdown), `DashboardLayout` (`<Outlet />` + `<Toast />`), and `index.js`.
   - `src/pages/NotFound.jsx` and updated `src/App.jsx` / `src/main.jsx` / `src/pages/PlaceholderPage.jsx` (`/login` and `/signup` outside shell; `*` → `NotFound`).
+- Recorded canonical phase numbering (`0 skeleton`–`13 deployment`) and phase-tag rule in `AGENTS.md` and `docs/DECISIONS.md` (Decision 12).
   - Verified `npm test` (`7` files, `25/25` tests passing with zero `act(...)` warnings) and `npm run build` (`1.72s`).
 
 ## In progress (half-done)

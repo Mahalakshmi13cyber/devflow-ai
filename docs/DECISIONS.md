@@ -60,3 +60,8 @@ This file records key product and technical decisions made across sessions so ev
 - **Date:** 2026-12-12
 - **Decision:** Built `DashboardLayout` (`Sidebar` + `Navbar` + `<Outlet />` + `<Toast />`), shared `useDismissible` hook for `Escape`/outside-click dismissal across all dropdowns, drawers, and modals, `StatusBadge` enforcing icon + text label on every status/severity, and `Button` supporting `as={Link}` so links never nest interactive `<button>` inside `<a>`. Kept `/login`, `/signup`, and `*` (`NotFound`) outside `DashboardLayout`.
 - **Reason:** Prevents duplicated Escape/click-outside listeners, avoids invalid nested interactive HTML elements, and ensures Login/Signup/404 render cleanly without workspace navigation chrome.
+
+## 12. Canonical phase numbering and commit-label rule
+- **Date:** 2026-12-12
+- **Decision:** Use only the guide's phase numbers across docs, badges, and commits: `0 skeleton`, `1 data`, `2 layout`, `3 login`, `4 dashboard`, `5 repositories`, `6 analyzer`, `7 security`, `8 assistant`, `9 documentation`, `10 devops`, `11 settings`, `12 testing`, `13 deployment`. Never create a phase tag or commit label until that phase's work is complete.
+- **Reason:** Keeps `APP_ROUTES`, `HANDOFF.md`, `BUILD_LOG.md`, and git history consistent across sessions.
