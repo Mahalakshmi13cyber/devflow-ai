@@ -80,3 +80,8 @@ This file records key product and technical decisions made across sessions so ev
 - **Date:** 2026-12-12
 - **Decision:** Persisted the Repositories Grid/List preference in `storage.js` under `devflow:v1:repos_view`, passed selected repository IDs to Code Analyzer via `/code-analyzer?repo=<id>` (plus router state), converted flat `fileTree` entries into an interactive expandable folder tree in `RepositoryDetails.jsx`, and rendered a friendly `EmptyState` for unknown repository IDs.
 - **Reason:** Keeps view preferences across page reloads, enables direct deep-linking from any repository to Code Analyzer, and turns flat mock paths into a realistic browsable file tree without changing `mockData.js` schema.
+
+## 16. Phase 6 Code Analyzer custom-code honesty and cancellation
+- **Date:** 2026-12-12
+- **Decision:** Built `CodeHighlight.jsx` (`prism-react-renderer`) using a custom `DEVFLOW_PRISM_THEME` mapped strictly to CSS `@theme` tokens (`--color-text`, `--color-background`, `--color-surface`, `--color-primary`, `--color-accent`), added `AbortSignal` support to `simulateDelay()` and `analyzeCodeSnippet()` so changing selection or unmounting aborts pending analysis, and returned `isCustomCode: true` whenever the editor content differs from prepared sample files.
+- **Reason:** Prevents presenting prepared sample findings as real static analysis of user-written code, cancels stale async runs cleanly, and avoids hardcoded hex colours inside Prism themes.

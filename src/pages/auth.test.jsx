@@ -59,6 +59,7 @@ describe('Phase 3 simulated authentication', () => {
     });
 
     await screen.findByRole('button', { name: /Notifications \(/i });
+    await screen.findByLabelText(/Sample File/i);
 
     // Logged-in user appears in both Sidebar and Navbar
     expect(screen.getAllByText('Maya Lin').length).toBeGreaterThanOrEqual(2);

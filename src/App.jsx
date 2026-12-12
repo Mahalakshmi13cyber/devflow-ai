@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import { DashboardLayout, ProtectedRoute } from './components/layout';
+import CodeAnalyzer from './pages/CodeAnalyzer';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import NotFound from './pages/NotFound';
@@ -24,12 +25,6 @@ export const AUTH_ROUTES = [
 ];
 
 export const PLACEHOLDER_SHELL_ROUTES = [
-  {
-    path: '/code-analyzer',
-    title: 'Code Analyzer',
-    phase: 'Phase 6',
-    description: 'Interactive code analysis workspace with issue list and suggested improvements.',
-  },
   {
     path: '/security-center',
     title: 'Security Overview',
@@ -83,6 +78,12 @@ export const APP_ROUTES = [
     phase: 'Phase 5',
     description: 'Repository overview, file tree, commits, branches, contributors, and scan history.',
   },
+  {
+    path: '/code-analyzer',
+    title: 'Code Analyzer',
+    phase: 'Phase 6',
+    description: 'Interactive code analysis workspace with issue list and suggested improvements.',
+  },
   ...PLACEHOLDER_SHELL_ROUTES,
 ];
 
@@ -100,6 +101,7 @@ export default function App() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/repositories" element={<Repositories />} />
           <Route path="/repositories/:id" element={<RepositoryDetails />} />
+          <Route path="/code-analyzer" element={<CodeAnalyzer />} />
           {PLACEHOLDER_SHELL_ROUTES.map((route) => (
             <Route
               key={route.path}

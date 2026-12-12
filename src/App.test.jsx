@@ -62,7 +62,11 @@ describe('App routing, shell isolation, and NotFound', () => {
     fireEvent.click(screen.getAllByRole('link', { name: /Code Analyzer/i })[0]);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Code Analyzer');
     expect(document.title).toBe('Code Analyzer — DevFlow AI');
-    expect(screen.getByText('Placeholder · Phase 6')).toBeInTheDocument();
+    await screen.findByLabelText(/Sample File/i);
+
+    fireEvent.click(screen.getAllByRole('link', { name: /Security Center/i })[0]);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Security Overview');
+    expect(screen.getByText('Placeholder · Phase 7')).toBeInTheDocument();
   });
 
   it('keeps Login and Signup outside DashboardLayout when unauthenticated', () => {
