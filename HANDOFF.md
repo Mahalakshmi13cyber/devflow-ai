@@ -4,49 +4,40 @@
 2026-12-12 — Antigravity (Gemini 4 Hydrogen)
 
 ## Current phase and step
-Phase 0 complete (project skeleton). Ready for Design Intake (`step-0c`) or Phase 1 (app shell, layout, and common components) after user approval.
+Phase 1 complete (data layer, storage wrapper, async services, `useAsync` hook, and Vitest tests). Ready for Design Intake (`step-0c`) or Phase 2 (App Shell / Layout & Auth pages) after user approval.
 
 ## Done and verified
-- Read `AGENTS.md` and `docs/SPEC.md`.
-- Step 0 & Step 0b: Shared context files and `design/README.md` checklist + `DESIGN REFERENCE` rules in `AGENTS.md`.
-- Phase 0:
-  - Scaffolded Vite 8.4.2 + React 19.3.1 (JavaScript) without overwriting `AGENTS.md`, `HANDOFF.md`, `design/`, or `docs/`.
-  - Installed locked stack (`react`, `react-dom`, `react-router-dom@7`, `lucide-react@1.91.0`, `recharts@3.11.3`, `tailwindcss@4.3.5`, `@tailwindcss/vite@4.3.5`, `vite@8.4.2`, `@vitejs/plugin-react@5.2.0`) plus approved extras (`react-markdown`, `remark-gfm`, `prism-react-renderer`, `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom`).
-  - Configured Tailwind CSS 4 `@theme` palette, radius, soft shadow, and font tokens (with system fallbacks) and Warm Light / Warm Dark variables in `src/index.css`.
-  - Created `src/` folder structure (`components/{layout,common,charts}`, `pages`, `data`, `services`, `context`, `hooks`, `utils`).
-  - Added temporary React Router routes in `src/App.jsx` using `src/pages/PlaceholderPage.jsx` and created `README.md`.
-  - Verified `npm run build` passes cleanly (`dist/` generated in 2.24s).
+- Phase 0: Project skeleton (`package.json`, `vite.config.js`, `src/index.css`, temporary routes in `src/App.jsx`).
+- Phase 1:
+  - `src/data/mockData.js`: 12 repositories (reusing names/owners/descriptions from `design/my_repositories.html` + 6 additional services), 38 issues (`11` Bugs, `17` Code Smells, `5` Vulnerabilities, `5` Performance), quality score `87`, 5 open security alerts (`1` Critical hardcoded API key using `DEMO_NOT_A_REAL_KEY`, `2` High SQL injection + XSS, `1` Medium insecure dependency, `1` Low unsafe input validation), pipeline stages/history, Docker images (`devflow/core-api:v2.4.1`, `devflow/ast-worker:v1.9.0`, etc.), GitHub Actions runs, notifications, sample code files, AI prompts/conversations, documentation types, and default user settings (`Arjun Mehta`).
+  - `src/utils/storage.js`: safe `getStorageItem`, `setStorageItem`, `removeStorageItem`, `buildStorageKey` with versioned `devflow:v1:` prefix and fallback recovery on corrupted JSON.
+  - `src/services/`: `delay.js`, `dashboardService.js`, `repositoryService.js`, `analyzerService.js`, `securityService.js`, `assistantService.js`, `documentationService.js`, `devopsService.js`, `settingsService.js`, and `index.js`.
+  - `src/hooks/useAsync.js`: manages `{ data, loading, error, execute, setData }` with stale-request cancellation.
+  - Tests (`*.test.js`): `src/data/mockData.test.js`, `src/utils/storage.test.js`, `src/hooks/useAsync.test.js`, `src/services/services.test.js`.
+  - Verified `npm test` (`4` files, `13/13` tests passed) and `npm run build` (`vite build` succeeded in `802ms`).
 
 ## In progress (half-done)
-- Design intake (`step-0c`): 9 Stitch `.html` exports are present in `design/` (0 `.png` screenshots yet); awaiting user confirmation to rename and register them in `design/README.md`.
+- Design intake (`step-0c`): 9 Stitch `.html` exports are in `design/` (0 `.png` screenshots yet); `design/README.md` still lists them as `missing` until `step-0c` is completed.
 
 ## Next exact step
-Present the Phase 1 plan (or finish `step-0c` design intake if requested) and wait for user approval before writing layout/UI code.
+Present the next phase plan (or complete `step-0c` design intake if requested) and wait for user approval before writing UI/layout code.
 
 ## How to run and test
-- `npm install` — install dependencies
-- `npm run dev` — start Vite dev server
-- `npm run build` — build production bundle into `dist/` (verified passing on 2026-12-12)
-- `npm run preview` — preview production build locally
-- `npm test` — run Vitest test suite
+- `npm test` — run Vitest test suite (`4` test files, `13` tests passing as of 2026-12-12)
+- `npm run build` — verify production Vite build into `dist/`
+- `npm run dev` — start local dev server
 
 ## Known errors and what was tried
-- `npm install` timed out inside the sandbox because network access is disabled in standard sandbox mode; ran `npm install` outside the sandbox and then ran `npm run build` inside the sandbox cleanly.
+- Inside the terminal sandbox, `vitest run` prints an `EPERM: open C:\Users\DELL\package.json` / `MISSING DEPENDENCY Cannot find dependency 'jsdom'` notice during an internal parent-directory probe because `C:\Users\DELL\` is outside the workspace sandbox; Vitest immediately resolves workspace `node_modules/jsdom` and runs all `jsdom` tests cleanly (`13/13` passed, exit code `0`).
 
 ## Files touched this session
-- `package.json` (created)
-- `package-lock.json` (created)
-- `vite.config.js` (created)
-- `index.html` (created)
-- `README.md` (created)
-- `src/index.css` (created)
-- `src/main.jsx` (created)
-- `src/App.jsx` (created)
-- `src/pages/PlaceholderPage.jsx` (created)
-- `.gitkeep` placeholders in `src/components/{layout,common,charts}`, `src/data`, `src/services`, `src/context`, `src/hooks`, `src/utils`
-- `docs/DECISIONS.md` (added Decision 9)
-- `docs/BUILD_LOG.md` (appended Phase 0 entry)
-- `HANDOFF.md` (updated for Phase 0)
+- `src/data/mockData.js` & `src/data/mockData.test.js` (created)
+- `src/utils/storage.js` & `src/utils/storage.test.js` (created)
+- `src/services/delay.js`, `dashboardService.js`, `repositoryService.js`, `analyzerService.js`, `securityService.js`, `assistantService.js`, `documentationService.js`, `devopsService.js`, `settingsService.js`, `index.js`, `services.test.js` (created)
+- `src/hooks/useAsync.js` & `src/hooks/useAsync.test.js` (created)
+- `docs/DECISIONS.md` (added Decision 10)
+- `docs/BUILD_LOG.md` (appended Phase 1 entry)
+- `HANDOFF.md` (updated for Phase 1)
 
 ## Open questions for the human
-- Confirm whether to finish `step-0c` (renaming and registering the 9 Stitch HTML files in `design/`) before starting Phase 1, and review Phase 1 plan once presented.
+- Confirm whether to run `step-0c` (Design Intake) or proceed directly to the Phase 2 layout & UI plan next.

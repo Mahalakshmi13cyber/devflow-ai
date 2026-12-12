@@ -3,3 +3,4 @@
 2026-12-12: Step 0 complete.
 2026-12-12: Step 0b complete — created design/README.md checklist, added DESIGN REFERENCE rules to AGENTS.md, and recorded Decision 8 in docs/DECISIONS.md.
 2026-12-12: Phase 0 complete — scaffolded Vite 8 + React 19 (JavaScript), installed locked stack + approved extras, configured Tailwind CSS 4 @theme tokens in src/index.css, created src/ folder structure, added temporary React Router routes and README.md, and verified npm run build.
+2026-12-12: Phase 1 complete — built src/data/mockData.js (12 repos, 38 issues, 5 alerts, score 87, pipelines, Docker images, notifications, sample code), src/services/ async layer, src/utils/storage.js (devflow:v1:), src/hooks/useAsync.js, and 4 Vitest *.test.js suites (13/13 tests passing) + passing npm run build.
