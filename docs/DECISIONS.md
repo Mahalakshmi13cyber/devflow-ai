@@ -45,3 +45,8 @@ This file records key product and technical decisions made across sessions so ev
 - **Date:** 2026-12-12
 - **Decision:** Stitch exports placed in `design/` (`.html` and `.png` pairs) are treated strictly as visual reference. Pages must be rebuilt as React components using the locked stack and mapped to our CSS palette tokens, with `docs/SPEC.md` winning on any conflict.
 - **Reason:** The exports are HTML/Tailwind scaffolds, not our React stack or palette tokens.
+
+## 9. Phase 0 route map and Tailwind 4 token structure
+- **Date:** 2026-12-12
+- **Decision:** Defined the canonical routes in `src/App.jsx` (`/login`, `/signup`, `/`, `/repositories`, `/repositories/:id`, `/code-analyzer`, `/security-center`, `/ai-assistant`, `/documentation`, `/devops-center`, `/settings`, plus `*` fallback) and configured Tailwind CSS 4 `@theme` tokens (`#FFF4EC`, `#FFC9A8`, `#FF8A51`, `#E84A27`, `#3B1F14`) alongside Warm Light (`:root`) and Warm Dark (`.dark`) CSS variables derived strictly from those 5 tokens in `src/index.css`.
+- **Reason:** Keeps every colour, radius, soft shadow, and font fallback centralized in one place and establishes consistent navigation paths before building Phase 1 layout and pages.
