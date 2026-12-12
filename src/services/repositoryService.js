@@ -29,6 +29,35 @@ export async function getRepositories({ search = '', language = 'All', status = 
   });
 }
 
+function buildRepoBranches(repo) {
+  const branches = [
+    {
+      name: repo.branch,
+      isDefault: repo.branch === 'main',
+      status: repo.status,
+      lastCommit: repo.commits[0]?.message || 'Latest commit',
+      updated: repo.updated,
+    },
+  ];
+  if (repo.branch !== 'main') {
+    branches.push({
+      name: 'main',
+      isDefault: true,
+      status: 'Healthy',
+      lastCommit: 'chore: sync release baseline',
+      updated: '2d ago',
+    });
+  }
+  branches.push({
+    name: 'develop',
+    isDefault: false,
+    status: 'Healthy',
+    lastCommit: 'ci: verify automated test matrix',
+    updated: '3d ago',
+  });
+  return branches;
+}
+
 /**
  * Fetches full repository details and matching detected issues by repo id.
  */
@@ -39,7 +68,8 @@ export async function getRepositoryById(repoId, delayMs) {
     throw new Error(`Repository "${repoId}" was not found.`);
   }
   const issues = ISSUES.filter((issue) => issue.repoId === repo.id);
-  return { ...repo, issues };
+  const branches = Array.isArray(repo.branches) ? repo.branches : buildRepoBranches(repo);
+  return { ...repo, branches, issues };
 }
 
 /**
@@ -47,10 +77,21 @@ export async function getRepositoryById(repoId, delayMs) {
  */
 export async function connectRepository({ name, owner = '@arjun-dev', language = 'JavaScript', description }, delayMs = 200) {
   await simulateDelay(delayMs);
-  const cleanName = (name || '').trim();
-  if (!cleanName) {
+  const rawInput = (name || '').trim();
+  if (!rawInput) {
     throw new Error('Repository name is required.');
   }
+
+  let resolvedOwner = owner;
+  let cleanName = rawInput;
+  if (rawInput.includes('/')) {
+    const parts = rawInput.split('/').filter(Boolean);
+    if (parts.length >= 2) {
+      resolvedOwner = parts[0].startsWith('@') ? parts[0] : `@${parts[0]}`;
+      cleanName = parts[parts.length - 1];
+    }
+  }
+
   const id = cleanName.toLowerCase().replace(/[^a-z0-9-]+/g, '-');
   const existing = loadAllRepositories();
   if (existing.some((r) => r.id === id)) {
@@ -60,7 +101,7 @@ export async function connectRepository({ name, owner = '@arjun-dev', language =
   const newRepo = {
     id,
     name: cleanName,
-    owner,
+    owner: resolvedOwner,
     description: description?.trim() || 'Newly connected GitHub repository ready for simulated AI scan.',
     language,
     stars: 1,
@@ -74,9 +115,9 @@ export async function connectRepository({ name, owner = '@arjun-dev', language =
       { path: 'src/index.js', type: 'file', size: '2.4 KB' },
     ],
     commits: [
-      { sha: 'd3m01a1', message: 'chore: connect DevFlow AI simulated hook', author: owner, date: 'Just now' },
+      { sha: 'd3m01a1', message: 'chore: connect DevFlow AI simulated hook', author: resolvedOwner, date: 'Just now' },
     ],
-    contributors: [owner],
+    contributors: [resolvedOwner],
     analysisHistory: [
       { id: `an-${Date.now()}`, date: 'Just now', score: 88, issuesFound: 0, status: 'Passed' },
     ],

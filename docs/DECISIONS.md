@@ -75,3 +75,8 @@ This file records key product and technical decisions made across sessions so ev
 - **Date:** 2026-12-12
 - **Decision:** Updated `dashboardService.js` to calculate `totalRepositories` (`12`), `totalIssues` (`38`), `qualityScore` (`87`), `securityAlertsCount` (`5`), `issueDistribution` (`11/17/5/5`), and 7-day `qualityImprovement` (`+7.4%`) directly from the underlying arrays in `mockData.js`. Wrapped Recharts 3 `ResponsiveContainer` in `h-64 w-full min-w-0` containers in `QualityChart` and `IssueChart` with `initialDimension` and palette-token slice borders (`stroke="var(--df-bg)"`).
 - **Reason:** Guarantees counts never drift from the source data, prevents collapsed `0px` Recharts containers, and keeps pie slices clearly distinguishable across Warm Light and Warm Dark themes.
+
+## 15. Phase 5 Repositories layout persistence, file tree, and analyzer handoff
+- **Date:** 2026-12-12
+- **Decision:** Persisted the Repositories Grid/List preference in `storage.js` under `devflow:v1:repos_view`, passed selected repository IDs to Code Analyzer via `/code-analyzer?repo=<id>` (plus router state), converted flat `fileTree` entries into an interactive expandable folder tree in `RepositoryDetails.jsx`, and rendered a friendly `EmptyState` for unknown repository IDs.
+- **Reason:** Keeps view preferences across page reloads, enables direct deep-linking from any repository to Code Analyzer, and turns flat mock paths into a realistic browsable file tree without changing `mockData.js` schema.

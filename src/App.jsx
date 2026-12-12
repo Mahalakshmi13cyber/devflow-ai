@@ -4,6 +4,8 @@ import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import NotFound from './pages/NotFound';
 import PlaceholderPage from './pages/PlaceholderPage';
+import Repositories from './pages/Repositories';
+import RepositoryDetails from './pages/RepositoryDetails';
 import Signup from './pages/Signup';
 
 export const AUTH_ROUTES = [
@@ -22,19 +24,6 @@ export const AUTH_ROUTES = [
 ];
 
 export const PLACEHOLDER_SHELL_ROUTES = [
-  {
-    path: '/repositories',
-    title: 'My Repositories',
-    phase: 'Phase 5',
-    description: 'Connected repositories list with search, filters, and grid/list views.',
-  },
-  {
-    path: '/repositories/:id',
-    linkPath: '/repositories/devflow-core-api',
-    title: 'Repository Details',
-    phase: 'Phase 5',
-    description: 'Repository overview, file tree, commits, branches, contributors, and scan history.',
-  },
   {
     path: '/code-analyzer',
     title: 'Code Analyzer',
@@ -81,6 +70,19 @@ export const APP_ROUTES = [
     phase: 'Phase 4',
     description: 'Main workspace overview with 4 summary cards, charts, and quick actions.',
   },
+  {
+    path: '/repositories',
+    title: 'My Repositories',
+    phase: 'Phase 5',
+    description: 'Connected repositories list with search, filters, and grid/list views.',
+  },
+  {
+    path: '/repositories/:id',
+    linkPath: '/repositories/devflow-core-api',
+    title: 'Repository Details',
+    phase: 'Phase 5',
+    description: 'Repository overview, file tree, commits, branches, contributors, and scan history.',
+  },
   ...PLACEHOLDER_SHELL_ROUTES,
 ];
 
@@ -96,6 +98,8 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
           <Route path="/" element={<Dashboard />} />
+          <Route path="/repositories" element={<Repositories />} />
+          <Route path="/repositories/:id" element={<RepositoryDetails />} />
           {PLACEHOLDER_SHELL_ROUTES.map((route) => (
             <Route
               key={route.path}
