@@ -94,6 +94,7 @@ describe('Phase 3 simulated authentication', () => {
       expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Dashboard');
     });
     await screen.findByRole('button', { name: /Notifications \(/i });
+    await screen.findByText('Total Repositories');
 
     expect(window.localStorage.getItem(`${STORAGE_PREFIX}auth_session`)).toBeNull();
     const rawSession = window.sessionStorage.getItem(`${STORAGE_PREFIX}auth_session`);
@@ -122,6 +123,7 @@ describe('Phase 3 simulated authentication', () => {
       expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Dashboard');
     });
     await screen.findByRole('button', { name: /Notifications \(/i });
+    await screen.findByText('Total Repositories');
     expect(screen.getAllByText('Rohan Das').length).toBeGreaterThanOrEqual(2);
   });
 
@@ -135,6 +137,7 @@ describe('Phase 3 simulated authentication', () => {
 
     renderWithAuth('/login');
     await screen.findByRole('button', { name: /Notifications \(/i });
+    await screen.findByText('Total Repositories');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Dashboard');
   });
 });

@@ -1,26 +1,60 @@
 import {
   CODE_QUALITY_TREND,
-  ISSUE_DISTRIBUTION,
+  ISSUES,
   NOTIFICATIONS,
-  PLATFORM_METRICS,
   RECENT_ANALYSES,
   REPOSITORIES,
+  SECURITY_ALERTS,
 } from '../data/mockData';
 import { getStorageItem, setStorageItem } from '../utils/storage';
 import { simulateDelay } from './delay';
 
 const NOTIFICATIONS_STORAGE_KEY = 'notifications';
 
+const ISSUE_CATEGORIES = [
+  { key: 'Bug', label: 'Bugs' },
+  { key: 'Code Smell', label: 'Code Smells' },
+  { key: 'Vulnerability', label: 'Vulnerabilities' },
+  { key: 'Performance', label: 'Performance Issues' },
+];
+
+export function calculateQualityImprovement(trend) {
+  if (!Array.isArray(trend) || trend.length < 2) return 0;
+  const first = trend[0]?.score ?? 0;
+  const last = trend[trend.length - 1]?.score ?? 0;
+  if (first <= 0) return 0;
+  return Number((((last - first) / first) * 100).toFixed(1));
+}
+
 /**
  * Fetches all Dashboard summary cards, chart datasets, activity rows, and recent analyses.
+ * All counts and percentages are derived dynamically from the underlying datasets.
  */
 export async function getDashboardOverview(delayMs) {
   await simulateDelay(delayMs);
 
+  const qualityTrend = CODE_QUALITY_TREND.map((point) => ({ ...point }));
+  const improvementValue = calculateQualityImprovement(qualityTrend);
+  const latestScore = qualityTrend[qualityTrend.length - 1]?.score ?? 0;
+
+  const issueDistribution = ISSUE_CATEGORIES.map(({ key, label }) => ({
+    name: label,
+    count: ISSUES.filter((issue) => issue.type === key).length,
+  }));
+
+  const metrics = {
+    totalRepositories: REPOSITORIES.length,
+    totalIssues: ISSUES.length,
+    qualityScore: latestScore,
+    qualityImprovement: `${improvementValue >= 0 ? '+' : ''}${improvementValue}%`,
+    securityAlertsCount: SECURITY_ALERTS.length,
+    criticalAlertsCount: SECURITY_ALERTS.filter((a) => a.severity === 'Critical').length,
+  };
+
   return {
-    metrics: { ...PLATFORM_METRICS },
-    qualityTrend: CODE_QUALITY_TREND.map((point) => ({ ...point })),
-    issueDistribution: ISSUE_DISTRIBUTION.map((item) => ({ ...item })),
+    metrics,
+    qualityTrend,
+    issueDistribution,
     recentActivity: REPOSITORIES.slice(0, 5).map((repo) => ({
       id: repo.id,
       name: repo.name,
@@ -29,7 +63,10 @@ export async function getDashboardOverview(delayMs) {
       updated: repo.updated,
       status: repo.status,
     })),
-    recentAnalyses: RECENT_ANALYSES.map((entry) => ({ ...entry })),
+    recentAnalyses: RECENT_ANALYSES.map((entry) => ({
+      ...entry,
+      issues: ISSUES.filter((issue) => issue.repoId === entry.repoId),
+    })),
     isDemo: true,
   };
 }

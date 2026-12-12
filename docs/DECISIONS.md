@@ -70,3 +70,8 @@ This file records key product and technical decisions made across sessions so ev
 - **Date:** 2026-12-12
 - **Decision:** Implemented `AuthContext` storing only `{ name, email, initials, demoSession: true, authMethod }` under `devflow:v1:auth_session` (in `localStorage` when Remember me is checked, otherwise `sessionStorage`), never persisting passwords or tokens. `ProtectedRoute` preserves `location` in `state.from` and `Login`/`Signup` redirect authenticated users to `targetPath` (`location.state?.from || '/'`).
 - **Reason:** Prevents credential storage in browser storage, supports both persistent and tab-only demo sessions, and ensures authenticated redirects return users to their intended page without racing with `<Navigate to="/" />`.
+
+## 14. Phase 4 Dashboard computed metrics and Recharts 3 sizing
+- **Date:** 2026-12-12
+- **Decision:** Updated `dashboardService.js` to calculate `totalRepositories` (`12`), `totalIssues` (`38`), `qualityScore` (`87`), `securityAlertsCount` (`5`), `issueDistribution` (`11/17/5/5`), and 7-day `qualityImprovement` (`+7.4%`) directly from the underlying arrays in `mockData.js`. Wrapped Recharts 3 `ResponsiveContainer` in `h-64 w-full min-w-0` containers in `QualityChart` and `IssueChart` with `initialDimension` and palette-token slice borders (`stroke="var(--df-bg)"`).
+- **Reason:** Guarantees counts never drift from the source data, prevents collapsed `0px` Recharts containers, and keeps pie slices clearly distinguishable across Warm Light and Warm Dark themes.

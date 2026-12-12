@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import { DashboardLayout, ProtectedRoute } from './components/layout';
+import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import NotFound from './pages/NotFound';
 import PlaceholderPage from './pages/PlaceholderPage';
@@ -20,13 +21,7 @@ export const AUTH_ROUTES = [
   },
 ];
 
-export const SHELL_ROUTES = [
-  {
-    path: '/',
-    title: 'Dashboard',
-    phase: 'Phase 4',
-    description: 'Main workspace overview with 4 summary cards, charts, and quick actions.',
-  },
+export const PLACEHOLDER_SHELL_ROUTES = [
   {
     path: '/repositories',
     title: 'My Repositories',
@@ -78,7 +73,16 @@ export const SHELL_ROUTES = [
   },
 ];
 
-export const APP_ROUTES = [...AUTH_ROUTES, ...SHELL_ROUTES];
+export const APP_ROUTES = [
+  ...AUTH_ROUTES,
+  {
+    path: '/',
+    title: 'Dashboard',
+    phase: 'Phase 4',
+    description: 'Main workspace overview with 4 summary cards, charts, and quick actions.',
+  },
+  ...PLACEHOLDER_SHELL_ROUTES,
+];
 
 /**
  * Root router: auth routes stay outside DashboardLayout; workspace routes require demo auth.
@@ -91,7 +95,8 @@ export default function App() {
 
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
-          {SHELL_ROUTES.map((route) => (
+          <Route path="/" element={<Dashboard />} />
+          {PLACEHOLDER_SHELL_ROUTES.map((route) => (
             <Route
               key={route.path}
               path={route.path}

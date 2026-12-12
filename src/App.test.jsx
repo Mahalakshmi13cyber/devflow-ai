@@ -53,6 +53,7 @@ describe('App routing, shell isolation, and NotFound', () => {
   it('navigates inside DashboardLayout and updates Navbar title, badge, and document.title', async () => {
     renderApp('/');
     await screen.findByRole('button', { name: /Notifications \(/i });
+    await screen.findByText('Total Repositories');
 
     expect(screen.getByRole('complementary', { name: 'Workspace sidebar' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Dashboard');
