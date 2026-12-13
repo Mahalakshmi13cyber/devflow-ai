@@ -3,6 +3,7 @@ import { DashboardLayout, ProtectedRoute } from './components/layout';
 import AIAssistant from './pages/AIAssistant';
 import CodeAnalyzer from './pages/CodeAnalyzer';
 import Dashboard from './pages/Dashboard';
+import DevOpsCenter from './pages/DevOpsCenter';
 import DocumentationStudio from './pages/DocumentationStudio';
 import Login from './pages/Login';
 import NotFound from './pages/NotFound';
@@ -28,12 +29,6 @@ export const AUTH_ROUTES = [
 ];
 
 export const PLACEHOLDER_SHELL_ROUTES = [
-  {
-    path: '/devops-center',
-    title: 'DevOps Automation Center',
-    phase: 'Phase 10',
-    description: 'Simulated CI/CD pipeline stages, workflow history, Docker containers, and logs.',
-  },
   {
     path: '/settings',
     title: 'Settings',
@@ -87,6 +82,12 @@ export const APP_ROUTES = [
     phase: 'Phase 9',
     description: 'AI documentation generator with safe Markdown editor and live preview.',
   },
+  {
+    path: '/devops-center',
+    title: 'DevOps Automation Center',
+    phase: 'Phase 10',
+    description: 'Simulated CI/CD pipeline stages, workflow history, Docker containers, and logs.',
+  },
   ...PLACEHOLDER_SHELL_ROUTES,
 ];
 
@@ -108,6 +109,7 @@ export default function App() {
           <Route path="/security-center" element={<SecurityCenter />} />
           <Route path="/ai-assistant" element={<AIAssistant />} />
           <Route path="/documentation" element={<DocumentationStudio />} />
+          <Route path="/devops-center" element={<DevOpsCenter />} />
           {PLACEHOLDER_SHELL_ROUTES.map((route) => (
             <Route
               key={route.path}

@@ -100,3 +100,8 @@ This file records key product and technical decisions made across sessions so ev
 - **Date:** 2026-12-13
 - **Decision:** Enriched `documentationService.js` so all 6 documentation types (`README.md`, `API Documentation`, `Project Architecture`, `Installation Guide`, `Function Documentation`, `Deployment Guide`) generate Markdown with GFM tables and code blocks tailored to each repository (`repo.fileTree[0]?.path`), gated both **Generate Documentation** and repo/type switches behind an unsaved-edit confirmation modal (`isDirty`), named downloaded files `${repoId}-${docSlug}.md`, persisted saves per `${repoId}:${docType}` under `devflow:v1:saved_docs`, and reused `MarkdownMessage.jsx` (raw HTML disabled).
 - **Reason:** Prevents accidental loss of unsaved editor changes, keeps `<script>` and raw HTML tags inert, and avoids `[object Object]` output when formatting file-tree metadata.
+
+## 20. Phase 10 DevOps Center calculated build durations and modal request cancellation
+- **Date:** 2026-12-13
+- **Decision:** Calculated `totalRuns`, `successfulBuilds`, `failedBuilds`, and `averageBuildTime` dynamically via `calculateDevopsSummary(PIPELINE_HISTORY)` in `devopsService.js` (returning `'0s'` with zero `NaN` on empty arrays), filtered Pipeline History client-side in `DevOpsCenter.jsx` so card totals remain anchored to full history, rendered CI/CD stages with `flex flex-col md:grid md:grid-cols-5` (vertical on mobile), and cancelled simulated log/Dockerfile modal fetches via `AbortController` on close or unmount.
+- **Reason:** Guarantees KPI cards always match total pipeline history even when filtering the table, prevents `NaN` when duration strings or lists are empty, and cleans up async timers when leaving the page.
