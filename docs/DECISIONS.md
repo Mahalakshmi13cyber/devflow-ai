@@ -95,3 +95,8 @@ This file records key product and technical decisions made across sessions so ev
 - **Date:** 2026-12-13
 - **Decision:** Created `MarkdownMessage.jsx` (`react-markdown` + `remark-gfm`, with raw HTML disabled) for AI responses, kept all simulated prompt matching and word-by-word streaming in `src/services/assistantService.js`, persisted conversation history under `devflow:v1:ai_conversations` (preserving explicit empty deletes), and keyed per-conversation `AbortController`s by the `conversationId` captured on send.
 - **Reason:** Prevents mid-reply chat switching from writing streamed text into another thread, avoids XSS/HTML injection from Markdown replies, and cleans up all pending timers immediately on Stop or route unmount.
+
+## 19. Phase 9 Documentation Studio templates, overwrite guard, and GFM preview
+- **Date:** 2026-12-13
+- **Decision:** Enriched `documentationService.js` so all 6 documentation types (`README.md`, `API Documentation`, `Project Architecture`, `Installation Guide`, `Function Documentation`, `Deployment Guide`) generate Markdown with GFM tables and code blocks tailored to each repository (`repo.fileTree[0]?.path`), gated both **Generate Documentation** and repo/type switches behind an unsaved-edit confirmation modal (`isDirty`), named downloaded files `${repoId}-${docSlug}.md`, persisted saves per `${repoId}:${docType}` under `devflow:v1:saved_docs`, and reused `MarkdownMessage.jsx` (raw HTML disabled).
+- **Reason:** Prevents accidental loss of unsaved editor changes, keeps `<script>` and raw HTML tags inert, and avoids `[object Object]` output when formatting file-tree metadata.

@@ -3,6 +3,7 @@ import { DashboardLayout, ProtectedRoute } from './components/layout';
 import AIAssistant from './pages/AIAssistant';
 import CodeAnalyzer from './pages/CodeAnalyzer';
 import Dashboard from './pages/Dashboard';
+import DocumentationStudio from './pages/DocumentationStudio';
 import Login from './pages/Login';
 import NotFound from './pages/NotFound';
 import PlaceholderPage from './pages/PlaceholderPage';
@@ -27,12 +28,6 @@ export const AUTH_ROUTES = [
 ];
 
 export const PLACEHOLDER_SHELL_ROUTES = [
-  {
-    path: '/documentation',
-    title: 'Documentation Studio',
-    phase: 'Phase 9',
-    description: 'AI documentation generator with safe Markdown editor and live preview.',
-  },
   {
     path: '/devops-center',
     title: 'DevOps Automation Center',
@@ -86,6 +81,12 @@ export const APP_ROUTES = [
     phase: 'Phase 8',
     description: 'Conversational AI assistant with chat history and suggested prompts.',
   },
+  {
+    path: '/documentation',
+    title: 'Documentation Studio',
+    phase: 'Phase 9',
+    description: 'AI documentation generator with safe Markdown editor and live preview.',
+  },
   ...PLACEHOLDER_SHELL_ROUTES,
 ];
 
@@ -106,6 +107,7 @@ export default function App() {
           <Route path="/code-analyzer" element={<CodeAnalyzer />} />
           <Route path="/security-center" element={<SecurityCenter />} />
           <Route path="/ai-assistant" element={<AIAssistant />} />
+          <Route path="/documentation" element={<DocumentationStudio />} />
           {PLACEHOLDER_SHELL_ROUTES.map((route) => (
             <Route
               key={route.path}

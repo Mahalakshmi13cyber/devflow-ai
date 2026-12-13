@@ -74,7 +74,11 @@ describe('App routing, shell isolation, and NotFound', () => {
 
     fireEvent.click(screen.getAllByRole('link', { name: /Documentation/i })[0]);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Documentation Studio');
-    expect(screen.getByText('Placeholder · Phase 9')).toBeInTheDocument();
+    await screen.findByLabelText(/Documentation Type/i);
+
+    fireEvent.click(screen.getAllByRole('link', { name: /DevOps Center/i })[0]);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('DevOps Automation Center');
+    expect(screen.getByText('Placeholder · Phase 10')).toBeInTheDocument();
   });
 
   it('keeps Login and Signup outside DashboardLayout when unauthenticated', () => {
