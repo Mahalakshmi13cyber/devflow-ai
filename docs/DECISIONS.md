@@ -105,3 +105,8 @@ This file records key product and technical decisions made across sessions so ev
 - **Date:** 2026-12-13
 - **Decision:** Calculated `totalRuns`, `successfulBuilds`, `failedBuilds`, and `averageBuildTime` dynamically via `calculateDevopsSummary(PIPELINE_HISTORY)` in `devopsService.js` (returning `'0s'` with zero `NaN` on empty arrays), filtered Pipeline History client-side in `DevOpsCenter.jsx` so card totals remain anchored to full history, rendered CI/CD stages with `flex flex-col md:grid md:grid-cols-5` (vertical on mobile), and cancelled simulated log/Dockerfile modal fetches via `AbortController` on close or unmount.
 - **Reason:** Guarantees KPI cards always match total pipeline history even when filtering the table, prevents `NaN` when duration strings or lists are empty, and cleans up async timers when leaving the page.
+
+## 21. Phase 11 Settings pre-paint theme bootstrap, serialized writes, and demo reset
+- **Date:** 2026-12-13
+- **Decision:** Added an inline pre-paint script in `index.html` reading `devflow:v1:settings` to apply `.dark` and `data-density="compact"` before React mounts, serialized `updateUserSettings()` writes in `settingsService.js` via `settingsWriteChain`, added `updateProfile()` to `AuthContext` (with small `<= 256 KB` validated avatar previews and zero password persistence), and added `resetAllDemoData()` clearing all 9 demo workspace storage keys while keeping the active demo session intact.
+- **Reason:** Prevents any Warm Light-to-Dark flash on page reload, stops concurrent settings toggles from overwriting each other in `LocalStorage`, syncs Sidebar/Navbar immediately on profile saves, and cleanly restores the `12 / 38 / 5` baseline counts on reset.

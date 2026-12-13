@@ -11,6 +11,7 @@ import PlaceholderPage from './pages/PlaceholderPage';
 import Repositories from './pages/Repositories';
 import RepositoryDetails from './pages/RepositoryDetails';
 import SecurityCenter from './pages/SecurityCenter';
+import Settings from './pages/Settings';
 import Signup from './pages/Signup';
 
 export const AUTH_ROUTES = [
@@ -28,14 +29,7 @@ export const AUTH_ROUTES = [
   },
 ];
 
-export const PLACEHOLDER_SHELL_ROUTES = [
-  {
-    path: '/settings',
-    title: 'Settings',
-    phase: 'Phase 11',
-    description: 'Profile, account security, GitHub integration, notifications, and Warm Light/Dark theme.',
-  },
-];
+export const PLACEHOLDER_SHELL_ROUTES = [];
 
 export const APP_ROUTES = [
   ...AUTH_ROUTES,
@@ -88,6 +82,12 @@ export const APP_ROUTES = [
     phase: 'Phase 10',
     description: 'Simulated CI/CD pipeline stages, workflow history, Docker containers, and logs.',
   },
+  {
+    path: '/settings',
+    title: 'Settings',
+    phase: 'Phase 11',
+    description: 'Profile, account security, GitHub integration, notifications, and Warm Light/Dark theme.',
+  },
   ...PLACEHOLDER_SHELL_ROUTES,
 ];
 
@@ -110,6 +110,7 @@ export default function App() {
           <Route path="/ai-assistant" element={<AIAssistant />} />
           <Route path="/documentation" element={<DocumentationStudio />} />
           <Route path="/devops-center" element={<DevOpsCenter />} />
+          <Route path="/settings" element={<Settings />} />
           {PLACEHOLDER_SHELL_ROUTES.map((route) => (
             <Route
               key={route.path}

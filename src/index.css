@@ -91,3 +91,11 @@
     outline-offset: 2px;
   }
 }
+
+[data-density="compact"] {
+  font-size: 14px;
+}
+
+[data-density="compact"] .df-workspace-main {
+  padding: 1rem;
+}

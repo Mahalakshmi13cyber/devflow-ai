@@ -81,6 +81,10 @@ const STATUS_STYLE_MAP = {
     icon: AlertCircle,
     classes: 'bg-accent/18 border-accent/45 text-text',
   },
+  disconnected: {
+    icon: AlertCircle,
+    classes: 'bg-accent/18 border-accent/45 text-text',
+  },
   stopped: {
     icon: Clock,
     classes: 'bg-background border-text/20 text-text/80',

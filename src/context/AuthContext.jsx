@@ -71,6 +71,7 @@ function loadInitialUser() {
       name: candidate.name,
       email: candidate.email,
       initials: candidate.initials || deriveInitials(candidate.name, candidate.email),
+      avatarUrl: typeof candidate.avatarUrl === 'string' ? candidate.avatarUrl : '',
       demoSession: true,
       authMethod: candidate.authMethod || 'email',
     };
@@ -173,6 +174,26 @@ export function AuthProvider({ children, simulatedDelayMs = 220 }) {
     setUser(null);
   }, []);
 
+  const updateProfile = useCallback(({ name, email, avatarUrl }) => {
+    setUser((prev) => {
+      if (!prev) return prev;
+      const nextName = typeof name === 'string' && name.trim() ? name.trim() : prev.name;
+      const nextEmail = typeof email === 'string' && email.trim() ? email.trim() : prev.email;
+      const nextAvatar =
+        typeof avatarUrl === 'string' ? avatarUrl : typeof prev.avatarUrl === 'string' ? prev.avatarUrl : '';
+      const nextSession = {
+        ...prev,
+        name: nextName,
+        email: nextEmail,
+        initials: deriveInitials(nextName, nextEmail),
+        avatarUrl: nextAvatar,
+      };
+      const hasLocalSession = Boolean(getStorageItem(AUTH_KEY, null));
+      persistSession(nextSession, hasLocalSession);
+      return nextSession;
+    });
+  }, []);
+
   const value = useMemo(
     () => ({
       user,
@@ -182,8 +203,9 @@ export function AuthProvider({ children, simulatedDelayMs = 220 }) {
       signup,
       loginWithGitHub,
       logout,
+      updateProfile,
     }),
-    [user, loading, login, signup, loginWithGitHub, logout]
+    [user, loading, login, signup, loginWithGitHub, logout, updateProfile]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

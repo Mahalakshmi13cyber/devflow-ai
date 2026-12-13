@@ -135,9 +135,17 @@ function SidebarContent({
             !showLabels ? 'justify-center' : '',
           ].join(' ')}
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-text text-xs font-bold border border-accent/25 shrink-0">
-            {user.initials}
-          </span>
+          {user.avatarUrl ? (
+            <img
+              src={user.avatarUrl}
+              alt={user.name}
+              className="h-8 w-8 rounded-full object-cover border border-accent/25 shrink-0"
+            />
+          ) : (
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-text text-xs font-bold border border-accent/25 shrink-0">
+              {user.initials}
+            </span>
+          )}
           {showLabels ? (
             <div className="min-w-0">
               <div className="text-sm font-semibold text-[var(--df-text)] truncate">

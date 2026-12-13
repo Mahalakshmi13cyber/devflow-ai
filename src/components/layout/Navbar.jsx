@@ -344,9 +344,17 @@ export default function Navbar({
               aria-haspopup="true"
               className="inline-flex h-9 items-center gap-2 rounded-md bg-[var(--df-card)] border border-[var(--df-border)] pl-1.5 pr-2.5 hover:bg-[var(--df-surface-muted)] cursor-pointer"
             >
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary text-text text-[11px] font-bold border border-accent/25">
-                {user.initials}
-              </span>
+              {user.avatarUrl ? (
+                <img
+                  src={user.avatarUrl}
+                  alt={user.name}
+                  className="h-6 w-6 rounded-full object-cover border border-accent/25 shrink-0"
+                />
+              ) : (
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary text-text text-[11px] font-bold border border-accent/25">
+                  {user.initials}
+                </span>
+              )}
               <span className="hidden sm:inline text-xs font-semibold text-[var(--df-text)] max-w-[110px] truncate">
                 {user.name}
               </span>

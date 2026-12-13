@@ -82,7 +82,7 @@ describe('App routing, shell isolation, and NotFound', () => {
 
     fireEvent.click(screen.getAllByRole('link', { name: /Settings/i })[0]);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Settings');
-    expect(screen.getByText('Placeholder · Phase 11')).toBeInTheDocument();
+    await screen.findByText('Profile Settings');
   });
 
   it('keeps Login and Signup outside DashboardLayout when unauthenticated', () => {

@@ -785,6 +785,7 @@ export const DEFAULT_SETTINGS = {
     name: DEMO_USER.name,
     email: DEMO_USER.email,
     avatarInitials: 'AM',
+    avatarUrl: '',
   },
   security: {
     twoFactorEnabled: true,
@@ -803,5 +804,6 @@ export const DEFAULT_SETTINGS = {
   appearance: {
     theme: 'light', // 'light' (Warm Light) or 'dark' (Warm Dark)
     compactDensity: false,
+    sidebarDefault: 'expanded', // 'expanded' or 'collapsed'
   },
 };

@@ -10,6 +10,25 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var raw = window.localStorage.getItem('devflow:v1:settings');
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          var appearance = parsed && parsed.appearance;
+          if (appearance && appearance.theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          document.documentElement.dataset.density =
+            appearance && appearance.compactDensity ? 'compact' : 'comfortable';
+        } catch (e) {
+          // Ignore corrupted LocalStorage before React boots
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
