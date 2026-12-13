@@ -101,7 +101,7 @@ export default function Dashboard() {
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--df-text)]">
               Good morning, Developer!
             </h2>
-            <span className="inline-flex items-center gap-1 rounded-full bg-surface/65 border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
+            <span className="inline-flex items-center gap-1 rounded-full bg-surface border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
               <Sparkles className="h-3 w-3 text-accent" aria-hidden="true" />
               <span>Demo data</span>
             </span>
@@ -273,7 +273,7 @@ export default function Dashboard() {
                       </p>
                     </div>
                     <div className="flex items-center gap-2.5 shrink-0">
-                      <span className="rounded-md bg-surface/65 border border-[var(--df-border-subtle)] px-2 py-0.5 font-mono text-xs font-semibold text-text tabular-nums">
+                      <span className="rounded-md bg-surface border border-accent/25 px-2 py-0.5 font-mono text-xs font-semibold text-text tabular-nums">
                         {entry.score}/100
                       </span>
                       <Button
@@ -317,7 +317,7 @@ export default function Dashboard() {
             to="/code-analyzer"
             className="rounded-lg bg-[var(--df-card)] border border-[var(--df-border)] p-4 hover:bg-surface/40 transition-colors flex items-center gap-3 shadow-soft"
           >
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-surface/75 text-accent border border-[var(--df-border-subtle)] shrink-0">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-surface text-accent border border-accent/25 shrink-0">
               <ScanSearch className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
@@ -330,7 +330,7 @@ export default function Dashboard() {
             to="/ai-assistant"
             className="rounded-lg bg-[var(--df-card)] border border-[var(--df-border)] p-4 hover:bg-surface/40 transition-colors flex items-center gap-3 shadow-soft"
           >
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-surface/75 text-accent border border-[var(--df-border-subtle)] shrink-0">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-surface text-accent border border-accent/25 shrink-0">
               <Bot className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
@@ -343,7 +343,7 @@ export default function Dashboard() {
             to="/documentation"
             className="rounded-lg bg-[var(--df-card)] border border-[var(--df-border)] p-4 hover:bg-surface/40 transition-colors flex items-center gap-3 shadow-soft"
           >
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-surface/75 text-accent border border-[var(--df-border-subtle)] shrink-0">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-surface text-accent border border-accent/25 shrink-0">
               <FileText className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">

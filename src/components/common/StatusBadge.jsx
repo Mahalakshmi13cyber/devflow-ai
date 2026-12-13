@@ -11,83 +11,83 @@ import {
 const STATUS_STYLE_MAP = {
   healthy: {
     icon: CheckCircle2,
-    classes: 'bg-surface/65 border-text/20 text-text',
+    classes: 'bg-surface border-text/25 text-text',
   },
   protected: {
     icon: CheckCircle2,
-    classes: 'bg-surface/65 border-text/20 text-text',
+    classes: 'bg-surface border-text/25 text-text',
   },
   resolved: {
     icon: CheckCircle2,
-    classes: 'bg-surface/65 border-text/20 text-text',
+    classes: 'bg-surface border-text/25 text-text',
   },
   passed: {
     icon: CheckCircle2,
-    classes: 'bg-surface/65 border-text/20 text-text',
+    classes: 'bg-surface border-text/25 text-text',
   },
   success: {
     icon: CheckCircle2,
-    classes: 'bg-surface/65 border-text/20 text-text',
+    classes: 'bg-surface border-text/25 text-text',
   },
   connected: {
     icon: CheckCircle2,
-    classes: 'bg-surface/65 border-text/20 text-text',
+    classes: 'bg-surface border-text/25 text-text',
   },
   running: {
     icon: Sparkles,
-    classes: 'bg-primary/25 border-primary/50 text-text',
+    classes: 'bg-primary/80 border-accent/45 text-text',
   },
   info: {
     icon: Info,
-    classes: 'bg-surface/50 border-text/15 text-text',
+    classes: 'bg-surface border-text/20 text-text',
   },
   low: {
     icon: Info,
-    classes: 'bg-surface/45 border-text/15 text-text',
+    classes: 'bg-surface border-text/20 text-text',
   },
   'needs review': {
     icon: AlertTriangle,
-    classes: 'bg-primary/35 border-accent/35 text-text',
+    classes: 'bg-primary/85 border-accent/55 text-text',
   },
   'in review': {
     icon: Clock,
-    classes: 'bg-primary/30 border-accent/30 text-text',
+    classes: 'bg-primary/85 border-accent/55 text-text',
   },
   warning: {
     icon: AlertTriangle,
-    classes: 'bg-primary/35 border-accent/35 text-text',
+    classes: 'bg-primary/85 border-accent/55 text-text',
   },
   medium: {
     icon: AlertTriangle,
-    classes: 'bg-primary/35 border-accent/35 text-text',
+    classes: 'bg-primary/85 border-accent/55 text-text',
   },
   high: {
     icon: ShieldAlert,
-    classes: 'bg-accent/20 border-accent/55 text-text',
+    classes: 'bg-primary border-accent text-text font-semibold',
   },
   critical: {
     icon: AlertCircle,
-    classes: 'bg-accent/25 border-accent text-text font-bold',
+    classes: 'bg-surface border-2 border-accent text-text font-bold',
   },
   'action needed': {
     icon: AlertCircle,
-    classes: 'bg-accent/25 border-accent text-text font-bold',
+    classes: 'bg-surface border-2 border-accent text-text font-bold',
   },
   failed: {
     icon: AlertCircle,
-    classes: 'bg-accent/25 border-accent text-text font-bold',
+    classes: 'bg-surface border-2 border-accent text-text font-bold',
   },
   open: {
     icon: AlertCircle,
-    classes: 'bg-accent/18 border-accent/45 text-text',
+    classes: 'bg-surface border-2 border-accent/80 text-text font-semibold',
   },
   disconnected: {
     icon: AlertCircle,
-    classes: 'bg-accent/18 border-accent/45 text-text',
+    classes: 'bg-surface border-2 border-accent/80 text-text font-semibold',
   },
   stopped: {
     icon: Clock,
-    classes: 'bg-background border-text/20 text-text/80',
+    classes: 'bg-[var(--df-surface-muted)] border-[var(--df-border)] text-[var(--df-text)]',
   },
 };
 

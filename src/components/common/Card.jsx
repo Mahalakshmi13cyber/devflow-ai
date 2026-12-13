@@ -29,7 +29,7 @@ export default function Card({
                   {title}
                 </h2>
                 {demoLabel ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-surface/65 border border-accent/25 px-2 py-0.5 text-[11px] font-semibold text-text">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-surface border border-accent/25 px-2 py-0.5 text-[11px] font-semibold text-text">
                     <Sparkles className="h-3 w-3 text-accent" aria-hidden="true" />
                     <span>Demo data</span>
                   </span>

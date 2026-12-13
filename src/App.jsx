@@ -1,18 +1,20 @@
+import { Suspense, lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
+import { ErrorBoundary, SkeletonList } from './components/common';
 import { DashboardLayout, ProtectedRoute } from './components/layout';
-import AIAssistant from './pages/AIAssistant';
-import CodeAnalyzer from './pages/CodeAnalyzer';
-import Dashboard from './pages/Dashboard';
-import DevOpsCenter from './pages/DevOpsCenter';
-import DocumentationStudio from './pages/DocumentationStudio';
-import Login from './pages/Login';
-import NotFound from './pages/NotFound';
-import PlaceholderPage from './pages/PlaceholderPage';
-import Repositories from './pages/Repositories';
-import RepositoryDetails from './pages/RepositoryDetails';
-import SecurityCenter from './pages/SecurityCenter';
-import Settings from './pages/Settings';
-import Signup from './pages/Signup';
+
+const AIAssistant = lazy(() => import('./pages/AIAssistant'));
+const CodeAnalyzer = lazy(() => import('./pages/CodeAnalyzer'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const DevOpsCenter = lazy(() => import('./pages/DevOpsCenter'));
+const DocumentationStudio = lazy(() => import('./pages/DocumentationStudio'));
+const Login = lazy(() => import('./pages/Login'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const Repositories = lazy(() => import('./pages/Repositories'));
+const RepositoryDetails = lazy(() => import('./pages/RepositoryDetails'));
+const SecurityCenter = lazy(() => import('./pages/SecurityCenter'));
+const Settings = lazy(() => import('./pages/Settings'));
+const Signup = lazy(() => import('./pages/Signup'));
 
 export const AUTH_ROUTES = [
   {
@@ -91,45 +93,47 @@ export const APP_ROUTES = [
   ...PLACEHOLDER_SHELL_ROUTES,
 ];
 
+function RouteLoadingFallback() {
+  return (
+    <div
+      role="status"
+      aria-label="Loading page"
+      className="p-6 max-w-[1440px] w-full mx-auto"
+    >
+      <SkeletonList rows={5} />
+    </div>
+  );
+}
+
 /**
  * Root router: auth routes stay outside DashboardLayout; workspace routes require demo auth.
+ * All pages are code-split via React.lazy inside an ErrorBoundary and Suspense boundary.
  */
 export default function App() {
   return (
-    <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<Signup />} />
+    <ErrorBoundary>
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
 
-      <Route element={<ProtectedRoute />}>
-        <Route element={<DashboardLayout />}>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/repositories" element={<Repositories />} />
-          <Route path="/repositories/:id" element={<RepositoryDetails />} />
-          <Route path="/code-analyzer" element={<CodeAnalyzer />} />
-          <Route path="/security-center" element={<SecurityCenter />} />
-          <Route path="/ai-assistant" element={<AIAssistant />} />
-          <Route path="/documentation" element={<DocumentationStudio />} />
-          <Route path="/devops-center" element={<DevOpsCenter />} />
-          <Route path="/settings" element={<Settings />} />
-          {PLACEHOLDER_SHELL_ROUTES.map((route) => (
-            <Route
-              key={route.path}
-              path={route.path}
-              element={
-                <PlaceholderPage
-                  key={route.path}
-                  title={route.title}
-                  description={route.description}
-                  phase={route.phase}
-                  routes={APP_ROUTES}
-                />
-              }
-            />
-          ))}
-        </Route>
-      </Route>
+          <Route element={<ProtectedRoute />}>
+            <Route element={<DashboardLayout />}>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/repositories" element={<Repositories />} />
+              <Route path="/repositories/:id" element={<RepositoryDetails />} />
+              <Route path="/code-analyzer" element={<CodeAnalyzer />} />
+              <Route path="/security-center" element={<SecurityCenter />} />
+              <Route path="/ai-assistant" element={<AIAssistant />} />
+              <Route path="/documentation" element={<DocumentationStudio />} />
+              <Route path="/devops-center" element={<DevOpsCenter />} />
+              <Route path="/settings" element={<Settings />} />
+            </Route>
+          </Route>
 
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </ErrorBoundary>
   );
 }

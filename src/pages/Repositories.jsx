@@ -118,7 +118,7 @@ export default function Repositories() {
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--df-text)]">
               My Repositories
             </h2>
-            <span className="inline-flex items-center gap-1 rounded-full bg-surface/65 border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
+            <span className="inline-flex items-center gap-1 rounded-full bg-surface border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
               <Sparkles className="h-3 w-3 text-accent" aria-hidden="true" />
               <span>Demo data</span>
             </span>
@@ -373,7 +373,7 @@ export default function Repositories() {
         size="sm"
       >
         <form onSubmit={handleConnectSubmit} noValidate className="flex flex-col gap-4">
-          <div className="rounded-md bg-surface/50 border border-accent/25 px-3 py-2 text-xs text-text flex items-center gap-2">
+          <div className="rounded-md bg-[var(--df-surface-muted)] border border-[var(--df-border)] px-3 py-2 text-xs text-[var(--df-text)] flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-accent shrink-0" aria-hidden="true" />
             <span>Demo mode: new entries are stored locally in your browser.</span>
           </div>

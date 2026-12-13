@@ -51,7 +51,7 @@ export default function AuthSplitLayout({ children }) {
         </header>
 
         <section className="w-full max-w-md mx-auto my-8 flex flex-col gap-5">
-          <div className="inline-flex items-center gap-2 self-start rounded-full bg-surface/65 border border-accent/30 px-3 py-1 text-xs font-semibold text-text">
+          <div className="inline-flex items-center gap-2 self-start rounded-full bg-surface border border-accent/30 px-3 py-1 text-xs font-semibold text-text">
             <Sparkles className="h-3.5 w-3.5 text-accent shrink-0" aria-hidden="true" />
             <span>Demo mode · Simulated authentication</span>
           </div>

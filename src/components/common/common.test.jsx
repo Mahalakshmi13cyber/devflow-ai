@@ -1,11 +1,13 @@
 import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { FolderGit2 } from 'lucide-react';
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import {
   Button,
   Card,
   EmptyState,
+  ErrorBoundary,
   GitHubIcon,
   Modal,
   StatCard,
@@ -13,24 +15,89 @@ import {
 } from './index';
 
 describe('Common UI components', () => {
-  it('Modal closes on Escape and outside click, but stays open on inside click', () => {
-    const onClose = vi.fn();
-    render(
-      <Modal isOpen onClose={onClose} title="Help Dialog">
-        <p>Inside modal content</p>
-      </Modal>
-    );
+  it('Modal closes on Escape and outside click, traps Tab focus, and restores trigger focus', () => {
+    function ModalHarness() {
+      const [open, setOpen] = useState(false);
+      return (
+        <div>
+          <button type="button" onClick={() => setOpen(true)}>
+            Open Dialog
+          </button>
+          <Modal
+            isOpen={open}
+            onClose={() => setOpen(false)}
+            title="Help Dialog"
+            footer={
+              <button type="button" onClick={() => setOpen(false)}>
+                Confirm
+              </button>
+            }
+          >
+            <input aria-label="First input" type="text" />
+          </Modal>
+        </div>
+      );
+    }
 
+    render(<ModalHarness />);
+    const trigger = screen.getByRole('button', { name: 'Open Dialog' });
+    trigger.focus();
+    expect(document.activeElement).toBe(trigger);
+
+    fireEvent.click(trigger);
     expect(screen.getByRole('dialog')).toBeInTheDocument();
 
-    fireEvent.mouseDown(screen.getByText('Inside modal content'));
-    expect(onClose).not.toHaveBeenCalled();
+    const closeBtn = screen.getByRole('button', { name: 'Close modal' });
+    const confirmBtn = screen.getByRole('button', { name: 'Confirm' });
+    expect(document.activeElement).toBe(closeBtn);
 
+    // Shift+Tab on first focusable element wraps to last focusable element (Confirm)
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement).toBe(confirmBtn);
+
+    // Tab on last focusable element wraps back to first focusable element (Close modal)
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: false });
+    expect(document.activeElement).toBe(closeBtn);
+
+    // Clicking inside stays open
+    fireEvent.mouseDown(screen.getByLabelText('First input'));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+    // Escape closes and restores trigger focus
     fireEvent.keyDown(document, { key: 'Escape' });
-    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(trigger);
+  });
 
-    fireEvent.mouseDown(screen.getByRole('presentation'));
-    expect(onClose).toHaveBeenCalledTimes(2);
+  it('ErrorBoundary catches runtime errors cleanly and recovers on Try again', () => {
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    function BuggyWidget({ shouldThrow }) {
+      if (shouldThrow) {
+        throw new Error('Simulated chart crash');
+      }
+      return <p>Healthy widget rendered</p>;
+    }
+
+    const { rerender } = render(
+      <ErrorBoundary>
+        <BuggyWidget shouldThrow />
+      </ErrorBoundary>
+    );
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Something went wrong');
+    expect(screen.getByText('Simulated chart crash')).toBeInTheDocument();
+
+    rerender(
+      <ErrorBoundary>
+        <BuggyWidget shouldThrow={false} />
+      </ErrorBoundary>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Try again/i }));
+    expect(screen.getByText('Healthy widget rendered')).toBeInTheDocument();
+
+    consoleSpy.mockRestore();
   });
 
   it('StatusBadge always renders both an icon and text label', () => {

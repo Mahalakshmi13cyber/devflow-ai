@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { applyAppearancePreferences } from '../../services/settingsService';
 import { getStorageItem, setStorageItem } from '../../utils/storage';
-import { Toast } from '../common';
+import { ErrorBoundary, SkeletonList, Toast } from '../common';
 import Navbar from './Navbar';
 import Sidebar from './Sidebar';
 
@@ -62,7 +62,11 @@ export default function DashboardLayout() {
       <div className="flex-1 min-w-0 flex flex-col">
         <Navbar onOpenMobileMenu={() => setMobileOpen(true)} user={activeUser} />
         <main className="df-workspace-main flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
-          <Outlet />
+          <ErrorBoundary>
+            <Suspense fallback={<SkeletonList rows={5} />}>
+              <Outlet />
+            </Suspense>
+          </ErrorBoundary>
         </main>
       </div>
 

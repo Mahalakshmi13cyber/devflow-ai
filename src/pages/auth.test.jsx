@@ -25,9 +25,10 @@ describe('Phase 3 simulated authentication', () => {
     window.sessionStorage.clear();
   });
 
-  it('validates login fields inline, shows Demo mode note, and opens Forgot password modal', () => {
+  it('validates login fields inline, shows Demo mode note, and opens Forgot password modal', async () => {
     renderWithAuth('/login');
 
+    await screen.findByRole('heading', { level: 1, name: /Welcome back/i });
     expect(screen.getByText(/Demo mode/i)).toBeInTheDocument();
     expect(screen.getByText(/no real GitHub login occurs/i)).toBeInTheDocument();
 
@@ -44,7 +45,7 @@ describe('Phase 3 simulated authentication', () => {
   it('redirects protected route to /login, never stores password, and returns to intended route', async () => {
     renderWithAuth('/code-analyzer');
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Welcome back');
+    await screen.findByRole('heading', { level: 1, name: /Welcome back/i });
 
     fireEvent.change(screen.getByLabelText(/^Email$/i), {
       target: { value: 'maya.lin@devflow.ai' },
@@ -91,11 +92,9 @@ describe('Phase 3 simulated authentication', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: /Log in to DevFlow AI/i }));
 
-    await waitFor(() => {
-      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Dashboard');
-    });
-    await screen.findByRole('button', { name: /Notifications \(/i });
-    await screen.findByText('Total Repositories');
+    await screen.findByRole('heading', { level: 1, name: /Dashboard/i }, { timeout: 3000 });
+    await screen.findByRole('button', { name: /Notifications \(/i }, { timeout: 3000 });
+    await screen.findByText('Total Repositories', {}, { timeout: 3000 });
 
     expect(window.localStorage.getItem(`${STORAGE_PREFIX}auth_session`)).toBeNull();
     const rawSession = window.sessionStorage.getItem(`${STORAGE_PREFIX}auth_session`);
@@ -107,6 +106,7 @@ describe('Phase 3 simulated authentication', () => {
   it('validates Signup form, submits, and redirects already-logged-in users opening /login', async () => {
     renderWithAuth('/signup');
 
+    await screen.findByRole('heading', { level: 1, name: /Create your workspace/i });
     fireEvent.click(screen.getByRole('button', { name: /Create account/i }));
     expect(screen.getByText(/Full name is required/i)).toBeInTheDocument();
     expect(screen.getByText(/Please enter a valid work email/i)).toBeInTheDocument();
@@ -120,11 +120,9 @@ describe('Phase 3 simulated authentication', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: /Create account/i }));
 
-    await waitFor(() => {
-      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Dashboard');
-    });
-    await screen.findByRole('button', { name: /Notifications \(/i });
-    await screen.findByText('Total Repositories');
+    await screen.findByRole('heading', { level: 1, name: /Dashboard/i }, { timeout: 3000 });
+    await screen.findByRole('button', { name: /Notifications \(/i }, { timeout: 3000 });
+    await screen.findByText('Total Repositories', {}, { timeout: 3000 });
     expect(screen.getAllByText('Rohan Das').length).toBeGreaterThanOrEqual(2);
   });
 
@@ -137,8 +135,8 @@ describe('Phase 3 simulated authentication', () => {
     });
 
     renderWithAuth('/login');
-    await screen.findByRole('button', { name: /Notifications \(/i });
-    await screen.findByText('Total Repositories');
+    await screen.findByRole('button', { name: /Notifications \(/i }, { timeout: 3000 });
+    await screen.findByText('Total Repositories', {}, { timeout: 3000 });
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Dashboard');
   });
 });

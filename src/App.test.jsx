@@ -52,49 +52,49 @@ describe('App routing, shell isolation, and NotFound', () => {
 
   it('navigates inside DashboardLayout and updates Navbar title, badge, and document.title', async () => {
     renderApp('/');
-    await screen.findByRole('button', { name: /Notifications \(/i });
-    await screen.findByText('Total Repositories');
+    await screen.findByRole('button', { name: /Notifications \(/i }, { timeout: 3000 });
+    await screen.findByText('Total Repositories', {}, { timeout: 3000 });
 
     expect(screen.getByRole('complementary', { name: 'Workspace sidebar' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Dashboard');
     expect(document.title).toBe('Dashboard — DevFlow AI');
 
     fireEvent.click(screen.getAllByRole('link', { name: /Code Analyzer/i })[0]);
+    await screen.findByLabelText(/Sample File/i);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Code Analyzer');
     expect(document.title).toBe('Code Analyzer — DevFlow AI');
-    await screen.findByLabelText(/Sample File/i);
 
     fireEvent.click(screen.getAllByRole('link', { name: /Security Center/i })[0]);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Security Overview');
     await screen.findByText('Critical Vulnerabilities');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Security Overview');
 
     fireEvent.click(screen.getAllByRole('link', { name: /AI Assistant/i })[0]);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('AI Developer Assistant');
     await screen.findByRole('button', { name: /New Chat/i });
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('AI Developer Assistant');
 
     fireEvent.click(screen.getAllByRole('link', { name: /Documentation/i })[0]);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Documentation Studio');
     await screen.findByLabelText(/Documentation Type/i);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Documentation Studio');
 
     fireEvent.click(screen.getAllByRole('link', { name: /DevOps Center/i })[0]);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('DevOps Automation Center');
     await screen.findByText('Total Pipeline Runs');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('DevOps Automation Center');
 
     fireEvent.click(screen.getAllByRole('link', { name: /Settings/i })[0]);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Settings');
     await screen.findByText('Profile Settings');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Settings');
   });
 
-  it('keeps Login and Signup outside DashboardLayout when unauthenticated', () => {
+  it('keeps Login and Signup outside DashboardLayout when unauthenticated', async () => {
     renderApp('/login', { authenticated: false });
     expect(screen.queryByRole('complementary', { name: 'Workspace sidebar' })).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Welcome back');
+    await screen.findByRole('heading', { level: 1, name: /Welcome back/i });
     expect(document.title).toBe('Login — DevFlow AI');
   });
 
-  it('renders NotFound page on unknown routes', () => {
+  it('renders NotFound page on unknown routes', async () => {
     renderApp('/does-not-exist');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Page not found');
+    await screen.findByRole('heading', { level: 1, name: /Page not found/i });
     expect(screen.getByText('404')).toBeInTheDocument();
   });
 });

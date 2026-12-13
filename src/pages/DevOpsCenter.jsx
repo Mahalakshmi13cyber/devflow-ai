@@ -262,7 +262,7 @@ export default function DevOpsCenter() {
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--df-text)]">
               DevOps Automation Center
             </h2>
-            <span className="inline-flex items-center gap-1 rounded-full bg-surface/65 border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
+            <span className="inline-flex items-center gap-1 rounded-full bg-surface border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
               <Sparkles className="h-3 w-3 text-accent" aria-hidden="true" />
               <span>Demo data · Simulated</span>
             </span>

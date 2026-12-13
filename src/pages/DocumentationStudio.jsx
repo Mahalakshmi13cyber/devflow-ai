@@ -306,7 +306,7 @@ export default function DocumentationStudio({ generateDelayMs = 180 }) {
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--df-text)]">
               Documentation Studio
             </h2>
-            <span className="inline-flex items-center gap-1 rounded-full bg-surface/65 border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
+            <span className="inline-flex items-center gap-1 rounded-full bg-surface border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
               <Sparkles className="h-3 w-3 text-accent" aria-hidden="true" />
               <span>Demo data</span>
             </span>
@@ -384,12 +384,12 @@ export default function DocumentationStudio({ generateDelayMs = 180 }) {
             {statusMessage}
           </span>
           {isDirty ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-primary/25 border border-accent/40 px-2 py-0.5 text-[11px] font-semibold text-text">
+            <span className="inline-flex items-center gap-1 rounded-full bg-primary border border-accent/40 px-2 py-0.5 text-[11px] font-semibold text-text">
               <AlertTriangle className="h-3 w-3 text-accent" aria-hidden="true" />
               <span>Unsaved edits</span>
             </span>
           ) : isSavedKeyPresent ? (
-            <span className="rounded-full bg-surface/65 border border-[var(--df-border-subtle)] px-2 py-0.5 text-[11px] font-semibold text-text">
+            <span className="rounded-full bg-surface border border-accent/20 px-2 py-0.5 text-[11px] font-semibold text-text">
               Saved locally
             </span>
           ) : null}

@@ -44,7 +44,7 @@ export default function QualityChart({ data = [], loading = false }) {
       subtitle="Composite maintainability & test health over the last 7 days"
       actions={
         !loading ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface/65 border border-accent/25 px-2.5 py-1 text-xs font-semibold text-text tabular-nums">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface border border-accent/25 px-2.5 py-1 text-xs font-semibold text-text tabular-nums">
             <TrendingUp className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             <span>
               {sign}

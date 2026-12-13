@@ -239,7 +239,7 @@ export default function SecurityCenter() {
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--df-text)]">
               Security Overview
             </h2>
-            <span className="inline-flex items-center gap-1 rounded-full bg-surface/65 border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
+            <span className="inline-flex items-center gap-1 rounded-full bg-surface border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
               <Sparkles className="h-3 w-3 text-accent" aria-hidden="true" />
               <span>Demo data</span>
             </span>
@@ -334,7 +334,7 @@ export default function SecurityCenter() {
                         <span className="font-mono font-semibold text-[var(--df-text)]">
                           {entry.repository}
                         </span>
-                        <span className="rounded-full bg-surface/50 border border-[var(--df-border-subtle)] px-2 py-0.5 text-[10px] font-semibold text-text">
+                        <span className="rounded-full bg-surface border border-accent/20 px-2 py-0.5 text-[10px] font-semibold text-text">
                           Demo scan
                         </span>
                       </div>

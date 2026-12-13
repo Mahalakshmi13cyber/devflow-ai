@@ -2,6 +2,7 @@ export { default as Button } from './Button';
 export { default as Card } from './Card';
 export { default as CodeHighlight } from './CodeHighlight';
 export { default as EmptyState } from './EmptyState';
+export { default as ErrorBoundary } from './ErrorBoundary';
 export { default as GitHubIcon } from './GitHubIcon';
 export { default as MarkdownMessage } from './MarkdownMessage';
 export { default as Modal } from './Modal';

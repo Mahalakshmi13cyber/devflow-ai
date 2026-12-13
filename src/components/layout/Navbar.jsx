@@ -160,7 +160,7 @@ export default function Navbar({
             <h1 className="text-sm sm:text-base font-bold text-[var(--df-text)] truncate">
               {pageTitle}
             </h1>
-            <span className="hidden xl:inline-flex items-center gap-1 rounded-full bg-surface/65 border border-accent/25 px-2 py-0.5 text-[11px] font-semibold text-text">
+            <span className="hidden xl:inline-flex items-center gap-1 rounded-full bg-surface border border-accent/25 px-2 py-0.5 text-[11px] font-semibold text-text">
               <Sparkles className="h-3 w-3 text-accent" aria-hidden="true" />
               <span>Demo data</span>
             </span>
@@ -272,7 +272,7 @@ export default function Navbar({
                     <button
                       type="button"
                       onClick={() => handleMarkRead('all')}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-text hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--df-text)] hover:text-accent hover:underline cursor-pointer"
                     >
                       <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                       <span>Mark all read</span>
@@ -408,7 +408,7 @@ export default function Navbar({
         }
       >
         <div className="flex flex-col gap-3 text-sm text-[var(--df-text)]">
-          <div className="rounded-md bg-surface/45 border border-[var(--df-border)] p-3 flex items-start gap-2.5">
+          <div className="rounded-md bg-[var(--df-surface-muted)] border border-[var(--df-border)] p-3 flex items-start gap-2.5">
             <Sparkles className="h-4 w-4 text-accent mt-0.5 shrink-0" aria-hidden="true" />
             <p className="text-xs leading-relaxed">
               <strong>Demo data mode:</strong> All repositories, code scans, security alerts, AI
@@ -420,7 +420,7 @@ export default function Navbar({
               Use the top search bar to jump straight to any page or connected repository.
             </li>
             <li>
-              Press <kbd className="rounded bg-surface/65 px-1.5 py-0.5 font-mono text-text">Esc</kbd> or
+              Press <kbd className="rounded bg-surface px-1.5 py-0.5 font-mono text-text">Esc</kbd> or
               click outside any dropdown or dialog to close it.
             </li>
             <li>

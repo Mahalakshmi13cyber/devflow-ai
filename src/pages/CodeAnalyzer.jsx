@@ -262,7 +262,7 @@ export default function CodeAnalyzer({ stepDelayMs = 140 }) {
               <h2 className="text-2xl sm:text-3xl font-bold text-[var(--df-text)]">
                 Code Analyzer
               </h2>
-              <span className="inline-flex items-center gap-1 rounded-full bg-surface/65 border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
+              <span className="inline-flex items-center gap-1 rounded-full bg-surface border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
                 <Sparkles className="h-3 w-3 text-accent" aria-hidden="true" />
                 <span>Demo data</span>
               </span>
@@ -348,7 +348,7 @@ export default function CodeAnalyzer({ stepDelayMs = 140 }) {
         <div
           role="status"
           aria-live="polite"
-          className="rounded-lg bg-surface/55 border border-accent/35 px-4 py-3 flex items-center gap-3 text-sm text-text"
+          className="rounded-lg bg-[var(--df-surface-muted)] border border-accent/35 px-4 py-3 flex items-center gap-3 text-sm text-[var(--df-text)]"
         >
           <Loader2 className="h-4 w-4 text-accent animate-spin shrink-0" aria-hidden="true" />
           <span className="font-semibold">Simulated scan running:</span>
@@ -372,7 +372,7 @@ export default function CodeAnalyzer({ stepDelayMs = 140 }) {
                 : 'Syntax-highlighted view with line numbers'
             }
             actions={
-              <span className="rounded-full bg-surface/65 border border-[var(--df-border)] px-2.5 py-0.5 text-xs font-semibold text-text">
+              <span className="rounded-full bg-surface border border-accent/25 px-2.5 py-0.5 text-xs font-semibold text-text">
                 {activeLanguage}
               </span>
             }
@@ -445,7 +445,7 @@ export default function CodeAnalyzer({ stepDelayMs = 140 }) {
               className="h-full"
             >
               {/* 1. Overall Code Quality Score */}
-              <div className="flex items-center justify-between gap-3 rounded-md bg-surface/40 border border-[var(--df-border)] p-4">
+              <div className="flex items-center justify-between gap-3 rounded-md bg-[var(--df-surface-muted)] border border-[var(--df-border)] p-4">
                 <div>
                   <div className="text-xs font-semibold text-[var(--df-text-muted)]">
                     Overall Code Quality Score
@@ -504,8 +504,8 @@ export default function CodeAnalyzer({ stepDelayMs = 140 }) {
               </div>
 
               {/* 6. Optimization Suggestions */}
-              <div className="rounded-md bg-surface/45 border border-[var(--df-border)] p-4 flex flex-col gap-2">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-text">
+              <div className="rounded-md bg-[var(--df-surface-muted)] border border-[var(--df-border)] p-4 flex flex-col gap-2">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--df-text)]">
                   Optimization Suggestions
                 </h3>
                 <ul className="list-disc pl-4 text-xs text-[var(--df-text)] space-y-1">

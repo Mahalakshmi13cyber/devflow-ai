@@ -352,7 +352,7 @@ export default function AIAssistant({ typingDelayMs = 150, wordDelayMs = 18 }) {
                   className={[
                     'group flex items-center gap-1 rounded-md border transition-colors',
                     isActive
-                      ? 'bg-surface/65 border-accent/40 text-text'
+                      ? 'bg-surface border-accent/40 text-text'
                       : 'bg-transparent border-transparent hover:bg-surface/35 text-[var(--df-text)]',
                   ].join(' ')}
                 >
@@ -394,7 +394,7 @@ export default function AIAssistant({ typingDelayMs = 150, wordDelayMs = 18 }) {
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--df-text)]">
               AI Developer Assistant
             </h2>
-            <span className="inline-flex items-center gap-1 rounded-full bg-surface/65 border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
+            <span className="inline-flex items-center gap-1 rounded-full bg-surface border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
               <Sparkles className="h-3 w-3 text-accent" aria-hidden="true" />
               <span>Demo data</span>
             </span>
@@ -475,15 +475,15 @@ export default function AIAssistant({ typingDelayMs = 150, wordDelayMs = 18 }) {
                     const isUser = msg.role === 'user';
                     return isUser ? (
                       <div key={msg.id} className="flex items-start gap-3 justify-end">
-                        <div className="rounded-lg bg-surface/65 border border-[var(--df-border)] px-4 py-3 max-w-2xl text-sm text-text">
+                        <div className="rounded-lg bg-surface border border-accent/25 px-4 py-3 max-w-2xl text-sm text-text">
                           <p className="whitespace-pre-wrap break-words">{msg.text}</p>
-                          <div className="mt-1 text-[10px] text-text/70 text-right">
+                          <div className="mt-1 text-[10px] text-text/75 text-right">
                             {msg.timestamp}
                           </div>
                         </div>
                         <span
                           aria-hidden="true"
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/80 border border-accent/30 text-xs font-bold text-text shrink-0"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary border border-accent/30 text-xs font-bold text-text shrink-0"
                         >
                           {userInitials}
                         </span>

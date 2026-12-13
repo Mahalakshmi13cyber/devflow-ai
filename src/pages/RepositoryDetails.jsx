@@ -214,7 +214,7 @@ export default function RepositoryDetails() {
             <div className="flex flex-wrap items-center gap-2.5">
               <h2 className="font-mono text-2xl font-bold text-[var(--df-text)]">{repo.name}</h2>
               <StatusBadge status={repo.status} />
-              <span className="inline-flex items-center gap-1 rounded-full bg-surface/65 border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
+              <span className="inline-flex items-center gap-1 rounded-full bg-surface border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
                 <Sparkles className="h-3 w-3 text-accent" aria-hidden="true" />
                 <span>Demo data</span>
               </span>
@@ -354,7 +354,7 @@ export default function RepositoryDetails() {
                           {branch.name}
                         </span>
                         {branch.isDefault ? (
-                          <span className="rounded bg-surface/70 px-1.5 py-0.5 text-[11px] font-semibold text-text">
+                          <span className="rounded bg-surface px-1.5 py-0.5 text-[11px] font-semibold text-text">
                             Default
                           </span>
                         ) : null}

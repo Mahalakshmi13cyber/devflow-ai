@@ -22,7 +22,7 @@ export default function StatCard({
       <header className="flex items-center justify-between gap-2">
         <span className="text-xs font-semibold text-[var(--df-text-muted)]">{label}</span>
         {Icon ? (
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-surface/65 border border-[var(--df-border-subtle)] text-accent shrink-0">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-surface border border-accent/20 text-accent shrink-0">
             <Icon className="h-4 w-4" aria-hidden="true" />
           </span>
         ) : null}
@@ -43,7 +43,7 @@ export default function StatCard({
           ) : null}
         </div>
         {trendLabel ? (
-          <span className="rounded-full bg-surface/70 border border-[var(--df-border-subtle)] px-2 py-0.5 text-[11px] font-semibold text-text whitespace-nowrap">
+          <span className="rounded-full bg-surface border border-accent/20 px-2 py-0.5 text-[11px] font-semibold text-text whitespace-nowrap">
             {trendLabel}
           </span>
         ) : null}

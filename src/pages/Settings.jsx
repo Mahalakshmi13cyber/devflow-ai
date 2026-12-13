@@ -302,7 +302,7 @@ export default function Settings() {
       <section className="flex flex-col gap-1">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-2xl sm:text-3xl font-bold text-[var(--df-text)]">Settings</h2>
-          <span className="inline-flex items-center gap-1 rounded-full bg-surface/65 border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
+          <span className="inline-flex items-center gap-1 rounded-full bg-surface border border-accent/25 px-2.5 py-0.5 text-[11px] font-semibold text-text">
             <Sparkles className="h-3 w-3 text-accent" aria-hidden="true" />
             <span>Demo data</span>
           </span>
@@ -536,7 +536,7 @@ export default function Settings() {
                 </div>
 
                 {currentSettings.security.twoFactorEnabled ? (
-                  <div className="rounded-md bg-surface/40 border border-[var(--df-border)] px-3 py-2 text-xs text-text flex flex-wrap items-center justify-between gap-2">
+                  <div className="rounded-md bg-[var(--df-surface-muted)] border border-[var(--df-border)] px-3 py-2 text-xs text-[var(--df-text)] flex flex-wrap items-center justify-between gap-2">
                     <span>
                       <strong>Demo 2FA setup key:</strong>{' '}
                       <code className="font-mono font-semibold">DEMO-TOTP-NOT-REAL-4829</code>
@@ -552,7 +552,7 @@ export default function Settings() {
           <Card title="GitHub Integration" subtitle="Simulated repository connection">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-surface/65 border border-[var(--df-border)] text-text shrink-0">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-surface border border-accent/25 text-text shrink-0">
                   <GitHubIcon className="h-5 w-5" />
                 </span>
                 <div>
