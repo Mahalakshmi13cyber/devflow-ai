@@ -115,3 +115,8 @@ This file records key product and technical decisions made across sessions so ev
 - **Date:** 2026-12-13
 - **Decision:** Code-split all 12 pages using `React.lazy` and `Suspense` inside `ErrorBoundary` (plus nested `DashboardLayout` `Suspense` so navigation preserves the persistent chrome), configured `vite.config.js` `manualChunks` (`react-vendor`, `charts-vendor`, `markdown-vendor`, `code-vendor`, `icons-vendor`) with `maxWorkers: 2` for deterministic `npm test`, added a `Tab`/`Shift+Tab` focus trap and trigger focus restoration to `Modal.jsx`, removed unused `PlaceholderPage.jsx`, and replaced translucent `bg-surface/*` / dark-on-dark `text-text` rules with solid palette pills or theme-aware `var(--df-text)` / `var(--df-surface-muted)` tokens.
 - **Reason:** Eliminates >500 kB JS bundle warnings, guarantees keyboard focus remains trapped inside modals, isolates runtime render failures gracefully, and maintains accessible contrast across both Warm Light and Warm Dark themes.
+
+## 23. Phase 13 Vercel SPA rewrite, route alias, case-sensitivity check, and README
+- **Date:** 2026-12-13
+- **Decision:** Added root `vercel.json` rewriting `/(.*)` to `/index.html`, added `/security` -> `/security-center` convenience redirect in `src/App.jsx`, verified exact case-sensitivity of all 165 real relative imports across 71 files in `src/` against on-disk filenames, verified `dist/` build output, and completed `README.md` with features, commands, simulated-data disclosure, and screenshot placeholders.
+- **Reason:** Prevents 404 errors when refreshing or deep-linking any route on Vercel and ensures Linux CI/Vercel builds match Windows case-insensitive paths cleanly.

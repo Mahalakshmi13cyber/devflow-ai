@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { ErrorBoundary, SkeletonList } from './components/common';
 import { DashboardLayout, ProtectedRoute } from './components/layout';
 
@@ -123,6 +123,7 @@ export default function App() {
               <Route path="/repositories" element={<Repositories />} />
               <Route path="/repositories/:id" element={<RepositoryDetails />} />
               <Route path="/code-analyzer" element={<CodeAnalyzer />} />
+              <Route path="/security" element={<Navigate to="/security-center" replace />} />
               <Route path="/security-center" element={<SecurityCenter />} />
               <Route path="/ai-assistant" element={<AIAssistant />} />
               <Route path="/documentation" element={<DocumentationStudio />} />
