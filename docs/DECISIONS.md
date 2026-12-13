@@ -90,3 +90,8 @@ This file records key product and technical decisions made across sessions so ev
 - **Date:** 2026-12-13
 - **Decision:** Persisted security alert status overrides (`devflow:v1:security_alerts`) and simulated scan history entries (`devflow:v1:security_scans`) in `src/utils/storage.js`, and shared `readSecurityAlertsState()` and `summarizeOpenSecurityAlerts()` between `securityService.js` and `dashboardService.js`. Derived open severity counts (`1` Critical, `2` High, `1` Medium, `1` Low initially) and repository security status from unresolved (`status !== 'Resolved'`) alerts.
 - **Reason:** Resolving a vulnerability in Security Overview updates the four summary cards, Vulnerability Distribution chart, repository security posture, and Dashboard Security Alerts card in lockstep and persists cleanly across page refreshes.
+
+## 18. Phase 8 AI Assistant stream isolation and safe Markdown rendering
+- **Date:** 2026-12-13
+- **Decision:** Created `MarkdownMessage.jsx` (`react-markdown` + `remark-gfm`, with raw HTML disabled) for AI responses, kept all simulated prompt matching and word-by-word streaming in `src/services/assistantService.js`, persisted conversation history under `devflow:v1:ai_conversations` (preserving explicit empty deletes), and keyed per-conversation `AbortController`s by the `conversationId` captured on send.
+- **Reason:** Prevents mid-reply chat switching from writing streamed text into another thread, avoids XSS/HTML injection from Markdown replies, and cleans up all pending timers immediately on Stop or route unmount.

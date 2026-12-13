@@ -3,6 +3,7 @@ export { default as Card } from './Card';
 export { default as CodeHighlight } from './CodeHighlight';
 export { default as EmptyState } from './EmptyState';
 export { default as GitHubIcon } from './GitHubIcon';
+export { default as MarkdownMessage } from './MarkdownMessage';
 export { default as Modal } from './Modal';
 export { default as SearchBar } from './SearchBar';
 export { Skeleton, SkeletonCard, SkeletonList } from './Skeleton';

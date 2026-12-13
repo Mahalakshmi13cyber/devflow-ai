@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import { DashboardLayout, ProtectedRoute } from './components/layout';
+import AIAssistant from './pages/AIAssistant';
 import CodeAnalyzer from './pages/CodeAnalyzer';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
@@ -26,12 +27,6 @@ export const AUTH_ROUTES = [
 ];
 
 export const PLACEHOLDER_SHELL_ROUTES = [
-  {
-    path: '/ai-assistant',
-    title: 'AI Developer Assistant',
-    phase: 'Phase 8',
-    description: 'Conversational AI assistant with chat history and suggested prompts.',
-  },
   {
     path: '/documentation',
     title: 'Documentation Studio',
@@ -85,6 +80,12 @@ export const APP_ROUTES = [
     phase: 'Phase 7',
     description: 'Vulnerability summary, severity breakdown, scan history, and alert inspector.',
   },
+  {
+    path: '/ai-assistant',
+    title: 'AI Developer Assistant',
+    phase: 'Phase 8',
+    description: 'Conversational AI assistant with chat history and suggested prompts.',
+  },
   ...PLACEHOLDER_SHELL_ROUTES,
 ];
 
@@ -104,6 +105,7 @@ export default function App() {
           <Route path="/repositories/:id" element={<RepositoryDetails />} />
           <Route path="/code-analyzer" element={<CodeAnalyzer />} />
           <Route path="/security-center" element={<SecurityCenter />} />
+          <Route path="/ai-assistant" element={<AIAssistant />} />
           {PLACEHOLDER_SHELL_ROUTES.map((route) => (
             <Route
               key={route.path}

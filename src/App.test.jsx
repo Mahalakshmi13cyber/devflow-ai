@@ -70,7 +70,11 @@ describe('App routing, shell isolation, and NotFound', () => {
 
     fireEvent.click(screen.getAllByRole('link', { name: /AI Assistant/i })[0]);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('AI Developer Assistant');
-    expect(screen.getByText('Placeholder · Phase 8')).toBeInTheDocument();
+    await screen.findByRole('button', { name: /New Chat/i });
+
+    fireEvent.click(screen.getAllByRole('link', { name: /Documentation/i })[0]);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Documentation Studio');
+    expect(screen.getByText('Placeholder · Phase 9')).toBeInTheDocument();
   });
 
   it('keeps Login and Signup outside DashboardLayout when unauthenticated', () => {
