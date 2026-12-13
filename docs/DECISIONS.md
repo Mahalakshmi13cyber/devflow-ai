@@ -85,3 +85,8 @@ This file records key product and technical decisions made across sessions so ev
 - **Date:** 2026-12-12
 - **Decision:** Built `CodeHighlight.jsx` (`prism-react-renderer`) using a custom `DEVFLOW_PRISM_THEME` mapped strictly to CSS `@theme` tokens (`--color-text`, `--color-background`, `--color-surface`, `--color-primary`, `--color-accent`), added `AbortSignal` support to `simulateDelay()` and `analyzeCodeSnippet()` so changing selection or unmounting aborts pending analysis, and returned `isCustomCode: true` whenever the editor content differs from prepared sample files.
 - **Reason:** Prevents presenting prepared sample findings as real static analysis of user-written code, cancels stale async runs cleanly, and avoids hardcoded hex colours inside Prism themes.
+
+## 17. Phase 7 shared security alert resolution and scan history persistence
+- **Date:** 2026-12-13
+- **Decision:** Persisted security alert status overrides (`devflow:v1:security_alerts`) and simulated scan history entries (`devflow:v1:security_scans`) in `src/utils/storage.js`, and shared `readSecurityAlertsState()` and `summarizeOpenSecurityAlerts()` between `securityService.js` and `dashboardService.js`. Derived open severity counts (`1` Critical, `2` High, `1` Medium, `1` Low initially) and repository security status from unresolved (`status !== 'Resolved'`) alerts.
+- **Reason:** Resolving a vulnerability in Security Overview updates the four summary cards, Vulnerability Distribution chart, repository security posture, and Dashboard Security Alerts card in lockstep and persists cleanly across page refreshes.

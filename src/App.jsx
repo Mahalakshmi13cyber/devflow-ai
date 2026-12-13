@@ -7,6 +7,7 @@ import NotFound from './pages/NotFound';
 import PlaceholderPage from './pages/PlaceholderPage';
 import Repositories from './pages/Repositories';
 import RepositoryDetails from './pages/RepositoryDetails';
+import SecurityCenter from './pages/SecurityCenter';
 import Signup from './pages/Signup';
 
 export const AUTH_ROUTES = [
@@ -25,12 +26,6 @@ export const AUTH_ROUTES = [
 ];
 
 export const PLACEHOLDER_SHELL_ROUTES = [
-  {
-    path: '/security-center',
-    title: 'Security Overview',
-    phase: 'Phase 7',
-    description: 'Vulnerability summary, severity breakdown, scan history, and alert inspector.',
-  },
   {
     path: '/ai-assistant',
     title: 'AI Developer Assistant',
@@ -84,6 +79,12 @@ export const APP_ROUTES = [
     phase: 'Phase 6',
     description: 'Interactive code analysis workspace with issue list and suggested improvements.',
   },
+  {
+    path: '/security-center',
+    title: 'Security Overview',
+    phase: 'Phase 7',
+    description: 'Vulnerability summary, severity breakdown, scan history, and alert inspector.',
+  },
   ...PLACEHOLDER_SHELL_ROUTES,
 ];
 
@@ -102,6 +103,7 @@ export default function App() {
           <Route path="/repositories" element={<Repositories />} />
           <Route path="/repositories/:id" element={<RepositoryDetails />} />
           <Route path="/code-analyzer" element={<CodeAnalyzer />} />
+          <Route path="/security-center" element={<SecurityCenter />} />
           {PLACEHOLDER_SHELL_ROUTES.map((route) => (
             <Route
               key={route.path}

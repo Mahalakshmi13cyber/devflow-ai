@@ -4,10 +4,10 @@ import {
   NOTIFICATIONS,
   RECENT_ANALYSES,
   REPOSITORIES,
-  SECURITY_ALERTS,
 } from '../data/mockData';
 import { getStorageItem, setStorageItem } from '../utils/storage';
 import { simulateDelay } from './delay';
+import { readSecurityAlertsState, summarizeOpenSecurityAlerts } from './securityService';
 
 const NOTIFICATIONS_STORAGE_KEY = 'notifications';
 
@@ -42,13 +42,16 @@ export async function getDashboardOverview(delayMs) {
     count: ISSUES.filter((issue) => issue.type === key).length,
   }));
 
+  const liveAlerts = readSecurityAlertsState();
+  const alertSummary = summarizeOpenSecurityAlerts(liveAlerts);
+
   const metrics = {
     totalRepositories: REPOSITORIES.length,
     totalIssues: ISSUES.length,
     qualityScore: latestScore,
     qualityImprovement: `${improvementValue >= 0 ? '+' : ''}${improvementValue}%`,
-    securityAlertsCount: SECURITY_ALERTS.length,
-    criticalAlertsCount: SECURITY_ALERTS.filter((a) => a.severity === 'Critical').length,
+    securityAlertsCount: alertSummary.total,
+    criticalAlertsCount: alertSummary.critical,
   };
 
   return {

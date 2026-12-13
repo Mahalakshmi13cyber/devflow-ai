@@ -66,7 +66,11 @@ describe('App routing, shell isolation, and NotFound', () => {
 
     fireEvent.click(screen.getAllByRole('link', { name: /Security Center/i })[0]);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Security Overview');
-    expect(screen.getByText('Placeholder · Phase 7')).toBeInTheDocument();
+    await screen.findByText('Critical Vulnerabilities');
+
+    fireEvent.click(screen.getAllByRole('link', { name: /AI Assistant/i })[0]);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('AI Developer Assistant');
+    expect(screen.getByText('Placeholder · Phase 8')).toBeInTheDocument();
   });
 
   it('keeps Login and Signup outside DashboardLayout when unauthenticated', () => {

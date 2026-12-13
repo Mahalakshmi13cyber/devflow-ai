@@ -13,6 +13,14 @@ const STATUS_STYLE_MAP = {
     icon: CheckCircle2,
     classes: 'bg-surface/65 border-text/20 text-text',
   },
+  protected: {
+    icon: CheckCircle2,
+    classes: 'bg-surface/65 border-text/20 text-text',
+  },
+  resolved: {
+    icon: CheckCircle2,
+    classes: 'bg-surface/65 border-text/20 text-text',
+  },
   passed: {
     icon: CheckCircle2,
     classes: 'bg-surface/65 border-text/20 text-text',
@@ -58,6 +66,10 @@ const STATUS_STYLE_MAP = {
     classes: 'bg-accent/20 border-accent/55 text-text',
   },
   critical: {
+    icon: AlertCircle,
+    classes: 'bg-accent/25 border-accent text-text font-bold',
+  },
+  'action needed': {
     icon: AlertCircle,
     classes: 'bg-accent/25 border-accent text-text font-bold',
   },
